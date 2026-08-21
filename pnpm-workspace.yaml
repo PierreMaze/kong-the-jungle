@@ -1,0 +1,10 @@
+packages:
+  - client
+  # - server (à activer une fois le serveur initialisé)
+
+allowBuilds:
+  esbuild: false
+  puppeteer: true
+
+ignoredBuiltDependencies:
+  - esbuild

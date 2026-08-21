@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ArchivoBlack-Regular.woff2') format('woff2');
+}
+
+:root {
+  --font-display: 'Archivo Black', 'Arial Black', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --site-header-h: 64px;
+
+  /* Fond partagé — le noir est une couleur à part entière, pas un dégradé */
+  --color-ground: #050403;
+  --color-ground-club: #030303;
+
+  /* Identité neutre (pages sans thème restaurant/club dédié, ex. la landing) — reprend l'or de la marque */
+  --theme-accent: #c9a24b;
+  --theme-accent-bright: #e8c874;
+  --theme-glow: rgba(201, 162, 75, 0.16);
+  --theme-ground: var(--color-ground);
+  --section-tone-1: #050505;
+  --section-tone-2: #040302;
+  --section-tone-3: #050403;
+}
+
+/* Thème Restaurant : or chaud */
+[data-theme='restaurant'] {
+  --theme-accent: #c9a24b;
+  --theme-accent-bright: #e8c874;
+  --theme-glow: rgba(201, 162, 75, 0.16);
+  --theme-ground: var(--color-ground);
+
+  /* Teintes de section en alternance — noir/gris quasi-neutre, façon Le Cercle */
+  --section-tone-1: #050505;
+  --section-tone-2: #040302;
+  --section-tone-3: #050403;
+}
+
+/* Thème Club : violet néon */
+[data-theme='club'] {
+  --theme-accent: #d68ce5;
+  --theme-accent-bright: #e08fef;
+  --theme-glow: rgba(182, 79, 200, 0.2);
+  --theme-ground: var(--color-ground-club);
+
+  /* Teintes de section en alternance — noir/gris quasi-neutre, façon Le Cercle */
+  --section-tone-1: #030303;
+  --section-tone-2: #050505;
+  --section-tone-3: #020202;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  transition: background-color 0.6s ease;
+}
+
+body {
+  background-color: var(--theme-ground, var(--color-ground));
+  color: var(--color-zinc-200);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Marge latérale commune à tout le contenu (Hero compris) — grandit avec l'écran puis se plafonne, façon Le Cercle. */
+.page-gutter {
+  padding-inline: clamp(1.5rem, 12vw, 22rem);
+}
+
+@keyframes logo-wave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-logo-wave {
+  background-size: 300% 300%;
+  animation: logo-wave 6s ease-in-out infinite;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+@keyframes slide-up-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up-in 0.25s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
