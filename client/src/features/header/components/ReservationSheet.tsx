@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { FiX } from 'react-icons/fi'
-import { THEFORK_URL_PLACEHOLDER } from '@/features/contact/constants/contact.constants'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
 
 interface ReservationSheetProps {
@@ -54,18 +53,18 @@ export function ReservationSheet({ open, onClose }: ReservationSheetProps) {
 
         <div className="flex flex-col gap-3">
           <a
-            href={THEFORK_URL_PLACEHOLDER}
+            href={`tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`}
             onClick={onClose}
-            className="flex flex-col gap-1 rounded-lg border border-white/10 px-5 py-4 transition-colors hover:border-[var(--theme-accent-bright,#e8c874)] hover:bg-white/5"
+            className="flex flex-col gap-1 rounded-lg border border-white/10 px-5 py-4 transition-colors hover:border-[#e8c874] hover:bg-[#e8c874]/10"
           >
             <span className="font-display text-lg text-zinc-100">Une table au restaurant</span>
-            <span className="text-sm text-zinc-400">Réservation via TheFork</span>
+            <span className="text-sm text-zinc-400">Appeler pour réserver</span>
           </a>
 
           <a
             href={`tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`}
             onClick={onClose}
-            className="flex flex-col gap-1 rounded-lg border border-white/10 px-5 py-4 transition-colors hover:border-[var(--theme-accent-bright,#e8c874)] hover:bg-white/5"
+            className="flex flex-col gap-1 rounded-lg border border-white/10 px-5 py-4 transition-colors hover:border-[#e08fef] hover:bg-[#e08fef]/10"
           >
             <span className="font-display text-lg text-zinc-100">Un carré au club</span>
             <span className="text-sm text-zinc-400">Appeler pour réserver</span>

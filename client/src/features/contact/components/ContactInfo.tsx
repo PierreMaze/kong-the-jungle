@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import type { Theme } from '@/features/theme/constants/theme.constants'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
-import { OPENING_HOURS, VENUE_ADDRESS_PLACEHOLDER, THEFORK_URL_PLACEHOLDER } from '../constants/contact.constants'
+import { OPENING_HOURS, VENUE_ADDRESS_PLACEHOLDER } from '../constants/contact.constants'
 
 interface ContactInfoProps {
   theme: Theme
@@ -41,22 +41,13 @@ function ContactInfoBase({ theme }: ContactInfoProps) {
           >
             {isRestaurant ? 'Réservation' : 'Réserver un carré'}
           </p>
-          {isRestaurant ? (
-            <a
-              href={THEFORK_URL_PLACEHOLDER}
-              className="text-base text-zinc-200 underline underline-offset-4 sm:text-lg lg:text-xl 2xl:text-2xl"
-            >
-              Réserver sur TheFork
-            </a>
-          ) : (
-            <a
-              href={`tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`}
-              aria-label="Appeler pour réserver un carré"
-              className="text-base text-zinc-200 underline underline-offset-4 sm:text-lg lg:text-xl 2xl:text-2xl"
-            >
-              Réserver un carré
-            </a>
-          )}
+          <a
+            href={`tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`}
+            aria-label={isRestaurant ? 'Appeler pour réserver une table' : 'Appeler pour réserver un carré'}
+            className="text-base text-zinc-200 underline underline-offset-4 sm:text-lg lg:text-xl 2xl:text-2xl"
+          >
+            {isRestaurant ? 'Réserver une table' : 'Réserver un carré'}
+          </a>
         </div>
       </div>
 

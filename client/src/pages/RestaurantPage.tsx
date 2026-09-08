@@ -10,7 +10,7 @@ import { SectionShell } from '@/components/SectionShell'
 import { InfoMarquee } from '@/layout/InfoMarquee'
 import { RESTAURANT_MARQUEE_ITEMS } from '@/constants/marquee.data'
 import { CtaVideoBanner } from '@/features/theme/components/CtaVideoBanner'
-import { THEFORK_URL_PLACEHOLDER } from '@/features/contact/constants/contact.constants'
+import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
 
 function RestaurantPage() {
   useEffect(() => {
@@ -31,7 +31,7 @@ function RestaurantPage() {
         eyebrow="La Bodega"
         title="Réservez votre table"
         ctaLabel="Réserver une table"
-        ctaHref={THEFORK_URL_PLACEHOLDER}
+        ctaHref={`tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`}
       />
 
       <SectionShell id="contact" eyebrow="Infos pratiques" title="Nous trouver" index={2} glow>

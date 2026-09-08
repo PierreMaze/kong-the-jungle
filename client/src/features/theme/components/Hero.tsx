@@ -1,5 +1,5 @@
 import { THEME_HERO_CONTENT, THEME_HERO_IMAGE, type Theme } from '../constants/theme.constants'
-import { OPENING_HOURS, THEFORK_URL_PLACEHOLDER, VENUE_ADDRESS_PLACEHOLDER } from '@/features/contact/constants/contact.constants'
+import { OPENING_HOURS, VENUE_ADDRESS_PLACEHOLDER } from '@/features/contact/constants/contact.constants'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
 
 interface HeroProps {
@@ -12,7 +12,7 @@ export function Hero({ theme }: HeroProps) {
   const openingHours = OPENING_HOURS[theme]
 
   const isRestaurant = theme === 'restaurant'
-  const ctaHref = isRestaurant ? THEFORK_URL_PLACEHOLDER : `tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`
+  const ctaHref = `tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`
 
   return (
     <header className="hero-shell relative -mt-[var(--site-header-h)] flex min-h-[100svh] w-full items-end overflow-hidden">

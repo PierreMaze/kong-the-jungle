@@ -1,4 +1,3 @@
-import { THEFORK_URL_PLACEHOLDER } from '@/features/contact/constants/contact.constants'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
 import type { Theme } from '@/features/theme/constants/theme.constants'
 
@@ -22,7 +21,7 @@ export const RESTAURANT_TEASER: TeaserContent = {
   imageSrc: '/img/bodega-salle-1.jpeg',
   pageHref: '/restaurant',
   pageLabel: 'Découvrir le restaurant',
-  quickActionHref: THEFORK_URL_PLACEHOLDER,
+  quickActionHref: `tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`,
   quickActionLabel: 'Réserver une table',
 }
 

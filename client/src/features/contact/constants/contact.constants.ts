@@ -1,8 +1,5 @@
 import type { Theme } from '@/features/theme/constants/theme.constants'
 
-/** URL de réservation TheFork — placeholder en attendant la création du compte établissement. */
-export const THEFORK_URL_PLACEHOLDER = 'https://www.thefork.fr/'
-
 /** Placeholder en attendant l'adresse définitive du lieu. */
 export const VENUE_ADDRESS_PLACEHOLDER = 'Adresse à venir, Bordeaux'
 
