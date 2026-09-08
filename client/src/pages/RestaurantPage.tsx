@@ -30,7 +30,7 @@ function RestaurantPage() {
         videoSrc="/img/paralax-restau.mp4"
         eyebrow="La Bodega"
         title="Réservez votre table"
-        ctaLabel="Réserver sur TheFork"
+        ctaLabel="Réserver une table"
         ctaHref={THEFORK_URL_PLACEHOLDER}
       />
 

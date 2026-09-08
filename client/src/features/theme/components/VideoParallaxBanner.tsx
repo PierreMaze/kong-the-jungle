@@ -87,7 +87,7 @@ function VideoParallaxBannerBase({ videoSrc, tagline }: VideoParallaxBannerProps
       </div>
 
       <div className="relative z-10 flex h-full w-full items-center justify-center">
-        <p className="page-gutter relative font-display max-w-[32ch] text-center text-2xl text-balance text-zinc-100 sm:text-3xl lg:max-w-none lg:text-nowrap lg:text-6xl 2xl:text-7xl">
+        <p className="page-gutter relative font-display max-w-[32ch] text-center text-2xl text-balance text-zinc-100 sm:text-3xl lg:max-w-[38ch] lg:text-4xl xl:max-w-[42ch] xl:text-5xl 2xl:max-w-none 2xl:text-nowrap 2xl:text-7xl">
           {tagline}
         </p>
       </div>

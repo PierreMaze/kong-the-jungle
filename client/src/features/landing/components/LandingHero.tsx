@@ -12,7 +12,7 @@ export function LandingHero() {
   }, [])
 
   return (
-    <header className="page-gutter relative flex min-h-[100svh] w-full flex-col items-center justify-center gap-4 overflow-hidden py-20 text-center sm:gap-5">
+    <header className="landing-hero page-gutter relative flex min-h-[100svh] w-full flex-col items-center justify-center gap-4 overflow-hidden py-16 text-center sm:gap-5 sm:py-20">
       <video
         ref={videoRef}
         autoPlay
@@ -26,8 +26,8 @@ export function LandingHero() {
       </video>
       <div className="absolute inset-0 -z-[5] bg-black/60" />
 
-      <ThemedLogo className="h-64 w-64 object-contain sm:h-80 sm:w-80 lg:-mb-16 lg:h-[48rem] lg:w-[48rem] 2xl:-mb-24 2xl:h-[56rem] 2xl:w-[56rem]" />
-      <h1 className="font-display text-4xl leading-tight text-zinc-100 sm:text-6xl sm:leading-none lg:-mb-2 lg:text-7xl 2xl:-mb-4 2xl:text-8xl">
+      <ThemedLogo className="landing-hero-logo h-52 w-52 object-contain sm:h-72 sm:w-72 lg:-mb-10 lg:h-[32rem] lg:w-[32rem] xl:-mb-14 xl:h-[40rem] xl:w-[40rem] 2xl:-mb-24 2xl:h-[56rem] 2xl:w-[56rem]" />
+      <h1 className="font-display text-4xl leading-tight text-zinc-100 sm:text-5xl sm:leading-none lg:-mb-2 lg:text-6xl xl:text-7xl 2xl:-mb-4 2xl:text-8xl">
         <span className="flex flex-col sm:hidden">
           <span>Kong</span>
           <span>×</span>
@@ -35,7 +35,7 @@ export function LandingHero() {
         </span>
         <span className="hidden sm:inline">Kong × The Jungle</span>
       </h1>
-      <p className="mt-4 max-w-[46ch] text-sm text-zinc-400 sm:mt-6 sm:text-base lg:mt-8 lg:max-w-none lg:text-nowrap lg:text-xl">
+      <p className="mt-4 max-w-[46ch] text-sm text-zinc-400 sm:mt-6 sm:text-base lg:mt-8 lg:text-lg xl:max-w-none xl:text-nowrap xl:text-xl">
         Un seul repaire, deux façons de le vivre. Choisissez votre soirée.
       </p>
     </header>
