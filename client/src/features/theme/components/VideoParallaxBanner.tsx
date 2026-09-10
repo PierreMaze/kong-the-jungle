@@ -72,22 +72,14 @@ function VideoParallaxBannerBase({ videoSrc, tagline }: VideoParallaxBannerProps
           qu'elles défilent par-dessus — un z-index négatif la ferait passer sous le fond de <body>
           et elle ne serait jamais visible. */}
       <div ref={windowRef} className="fixed inset-0 z-0">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-hidden="true"
-          className="h-full w-full object-cover"
-        >
+        <video ref={videoRef} autoPlay loop muted playsInline aria-hidden="true" className="h-full w-full object-cover">
           <source src={videoSrc} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/55" />
       </div>
 
       <div className="relative z-10 flex h-full w-full items-center justify-center">
-        <p className="page-gutter relative font-display max-w-[32ch] text-center text-2xl text-balance text-zinc-100 sm:text-3xl lg:max-w-[38ch] lg:text-4xl xl:max-w-[42ch] xl:text-5xl 2xl:max-w-none 2xl:text-nowrap 2xl:text-7xl">
+        <p className="page-gutter font-display relative max-w-[32ch] text-center text-2xl text-balance text-zinc-100 sm:text-3xl lg:max-w-[38ch] lg:text-4xl xl:max-w-[42ch] xl:text-5xl 2xl:max-w-none 2xl:text-7xl 2xl:text-nowrap">
           {tagline}
         </p>
       </div>

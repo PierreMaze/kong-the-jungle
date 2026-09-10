@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import type { Theme } from '@/features/theme/constants/theme.constants'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
-import { OPENING_HOURS, VENUE_ADDRESS_PLACEHOLDER } from '../constants/contact.constants'
+import { OPENING_HOURS, RESTAURANT_VENUE_SLOTS, VENUE_ADDRESS_PLACEHOLDER } from '../constants/contact.constants'
 
 interface ContactInfoProps {
   theme: Theme
@@ -29,9 +29,23 @@ function ContactInfoBase({ theme }: ContactInfoProps) {
             className="mb-2 text-xs font-semibold tracking-[0.2em] uppercase sm:text-sm lg:text-base"
             style={{ color: 'var(--theme-accent)' }}
           >
-            Horaires — {hours.label}
+            {isRestaurant ? 'Horaires' : `Horaires — ${hours.label}`}
           </p>
-          <p className="text-base text-zinc-200 sm:text-lg lg:text-xl 2xl:text-2xl">{hours.hours}</p>
+          {isRestaurant ? (
+            <div className="flex flex-col gap-2 text-base text-zinc-200 sm:text-lg lg:text-xl 2xl:text-2xl">
+              {[
+                RESTAURANT_VENUE_SLOTS.bodega,
+                RESTAURANT_VENUE_SLOTS.restaurantMidi,
+                RESTAURANT_VENUE_SLOTS.restaurantSoir,
+              ].map((slot) => (
+                <p key={slot.name}>
+                  <span className="text-zinc-400">{slot.name} —</span> {slot.hours}
+                </p>
+              ))}
+            </div>
+          ) : (
+            <p className="text-base text-zinc-200 sm:text-lg lg:text-xl 2xl:text-2xl">{hours.hours}</p>
+          )}
         </div>
 
         <div>
@@ -48,6 +62,9 @@ function ContactInfoBase({ theme }: ContactInfoProps) {
           >
             {isRestaurant ? 'Réserver une table' : 'Réserver un carré'}
           </a>
+          {isRestaurant && (
+            <p className="mt-1 text-xs text-zinc-500 sm:text-sm">Un seul numéro — précisez Bodega ou table.</p>
+          )}
         </div>
       </div>
 

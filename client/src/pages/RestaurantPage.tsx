@@ -2,8 +2,9 @@ import { useEffect } from 'react'
 import { PageShell } from '@/layout/PageShell'
 import { Footer } from '@/layout/Footer'
 import { Hero } from '@/features/theme/components/Hero'
+import { OfferSection } from '@/features/menu/components/OfferSection'
+import { OfferSeparator } from '@/features/menu/components/OfferSeparator'
 import { ExperienceHighlight } from '@/features/experience/components/ExperienceHighlight'
-import { MenuSection } from '@/features/menu/components/MenuSection'
 import { RESTAURANT_GALLERY_PHOTOS } from '@/features/galerie/constants/gallery.data'
 import { ContactInfo } from '@/features/contact/components/ContactInfo'
 import { SectionShell } from '@/components/SectionShell'
@@ -22,9 +23,11 @@ function RestaurantPage() {
       <Hero theme="restaurant" />
       <InfoMarquee items={RESTAURANT_MARQUEE_ITEMS} />
 
-      <MenuSection index={0} />
+      <OfferSection offer="bodega" index={0} />
+      <OfferSeparator />
+      <OfferSection offer="restaurant" index={1} />
 
-      <ExperienceHighlight theme="restaurant" photos={RESTAURANT_GALLERY_PHOTOS} index={1} />
+      <ExperienceHighlight theme="restaurant" photos={RESTAURANT_GALLERY_PHOTOS} index={2} />
 
       <CtaVideoBanner
         videoSrc="/img/paralax-restau.mp4"
@@ -34,7 +37,7 @@ function RestaurantPage() {
         ctaHref={`tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`}
       />
 
-      <SectionShell id="contact" eyebrow="Infos pratiques" title="Nous trouver" index={2} glow>
+      <SectionShell id="contact" eyebrow="Infos pratiques" title="Nous trouver" index={0} glow>
         <ContactInfo theme="restaurant" />
       </SectionShell>
 

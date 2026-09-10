@@ -18,7 +18,7 @@ function MarqueeTrack({ items }: { items: string[] }) {
               •
             </span>
           </span>
-        )),
+        ))
       )}
     </span>
   )

@@ -25,13 +25,13 @@ export interface ThemeHeroContent {
 
 export const THEME_HERO_CONTENT: Record<Theme, ThemeHeroContent> = {
   restaurant: {
-    eyebrow: 'La Bodega — Avant minuit',
-    title: 'Le Restau.',
-    titleFull: 'Le Restaurant',
-    titleMobile: 'Le Restau.',
+    eyebrow: 'Kong × The Jungle — Avant minuit',
+    title: 'Restauration',
+    titleFull: 'Restauration',
+    titleMobile: 'Restauration',
     subtitle:
-      'Une cuisine fusion pensée pour partager, servie sous un mur végétal éclairé à l’or. Ici, chaque table est un repaire — le velours, le laiton et les basses discrètes préparent déjà la nuit.',
-    ctaLabel: 'Réserver une table',
+      'La Bodega pour un verre et des tapas dès 17h. Le Restaurant pour une vraie table le midi et les vendredis-samedis soir. Un seul lieu, deux façons de le vivre.',
+    ctaLabel: 'Réserver',
   },
   club: {
     eyebrow: 'The Jungle - Après minuit',

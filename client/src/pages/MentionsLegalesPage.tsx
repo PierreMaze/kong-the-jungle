@@ -26,10 +26,14 @@ function MentionsLegalesPage() {
         updatedAt="21 août 2026"
         sources={[
           {
-            label: "Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique — article 6-III (Légifrance)",
+            label:
+              "Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique — article 6-III (Légifrance)",
             href: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000042031324',
           },
-          { label: 'Code de la propriété intellectuelle (Légifrance)', href: 'https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006069414/' },
+          {
+            label: 'Code de la propriété intellectuelle (Légifrance)',
+            href: 'https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006069414/',
+          },
         ]}
       >
         <LegalSection title="Éditeur du site">
@@ -83,9 +87,9 @@ function MentionsLegalesPage() {
 
         <LegalSection title="Contenus visuels et intelligence artificielle">
           <p>
-            Le logo de l'établissement présent sur ce site a été généré à l'aide d'un outil d'intelligence
-            artificielle. L'ensemble des autres visuels (photographies du lieu, des plats, des événements et de
-            l'équipe) sont des contenus réels et ne sont pas générés par IA.
+            Le logo de l'établissement présent sur ce site a été généré à l'aide d'un outil d'intelligence artificielle.
+            L'ensemble des autres visuels (photographies du lieu, des plats, des événements et de l'équipe) sont des
+            contenus réels et ne sont pas générés par IA.
           </p>
         </LegalSection>
 

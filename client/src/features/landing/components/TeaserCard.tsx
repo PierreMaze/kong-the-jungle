@@ -22,7 +22,10 @@ function TeaserCardBase({
       <div className="absolute inset-0 bg-black/55" />
 
       <div className="relative z-10 flex flex-col gap-3 p-6 sm:gap-4 sm:p-10 lg:p-12">
-        <p className="text-sm font-semibold tracking-[0.28em] uppercase sm:text-base lg:text-lg" style={{ color: accent }}>
+        <p
+          className="text-sm font-semibold tracking-[0.28em] uppercase sm:text-base lg:text-lg"
+          style={{ color: accent }}
+        >
           {eyebrow}
         </p>
         <h2 className="font-display text-3xl text-zinc-100 sm:text-4xl lg:text-5xl">{title}</h2>

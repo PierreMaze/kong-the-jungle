@@ -25,7 +25,7 @@ function SectionShellBase({ id, eyebrow, title, index, glow = false, children }:
       {glow && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-1/2 -z-0 h-[85vw] w-[160vw] max-h-[780px] max-w-[1500px] -translate-x-1/2 translate-y-1/3 rounded-[100%]"
+          className="pointer-events-none absolute bottom-0 left-1/2 -z-0 h-[85vw] max-h-[780px] w-[160vw] max-w-[1500px] -translate-x-1/2 translate-y-1/3 rounded-[100%]"
           style={{
             background:
               'radial-gradient(closest-side, color-mix(in srgb, var(--theme-accent-bright) 38%, transparent) 0%, color-mix(in srgb, var(--theme-accent-bright) 24%, transparent) 25%, color-mix(in srgb, var(--theme-accent-bright) 12%, transparent) 50%, color-mix(in srgb, var(--theme-accent-bright) 4%, transparent) 72%, transparent 90%)',

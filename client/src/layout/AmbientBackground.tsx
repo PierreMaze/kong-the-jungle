@@ -11,7 +11,10 @@ export function AmbientBackground({ theme }: AmbientBackgroundProps) {
   return (
     <div className="fixed inset-0 -z-20" aria-hidden="true">
       <img key={imageSrc} src={imageSrc} alt="" className="h-full w-full object-cover" />
-      <div className="absolute inset-0" style={{ backgroundColor: 'color-mix(in srgb, var(--theme-ground) 65%, transparent)' }} />
+      <div
+        className="absolute inset-0"
+        style={{ backgroundColor: 'color-mix(in srgb, var(--theme-ground) 65%, transparent)' }}
+      />
     </div>
   )
 }

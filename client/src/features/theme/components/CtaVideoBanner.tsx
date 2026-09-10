@@ -67,15 +67,7 @@ function CtaVideoBannerBase({ videoSrc, eyebrow, title, ctaLabel, ctaHref, child
   return (
     <div ref={sectionRef} className="relative h-[70svh] w-full">
       <div ref={windowRef} className="fixed inset-0 z-0">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-hidden="true"
-          className="h-full w-full object-cover"
-        >
+        <video ref={videoRef} autoPlay loop muted playsInline aria-hidden="true" className="h-full w-full object-cover">
           <source src={videoSrc} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/60" />

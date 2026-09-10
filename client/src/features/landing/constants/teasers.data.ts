@@ -15,9 +15,9 @@ export interface TeaserContent {
 
 export const RESTAURANT_TEASER: TeaserContent = {
   theme: 'restaurant',
-  eyebrow: 'Dès 19h',
-  title: 'La Bodega',
-  description: 'Cuisine fusion, velours et laiton — la jungle éclairée à l’or.',
+  eyebrow: 'Dès midi',
+  title: 'La Bodega & Le Restaurant',
+  description: 'Tapas au bar dès 17h, vraie table le midi et le week-end.',
   imageSrc: '/img/bodega-salle-1.jpeg',
   pageHref: '/restaurant',
   pageLabel: 'Découvrir le restaurant',

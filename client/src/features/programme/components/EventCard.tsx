@@ -5,7 +5,16 @@ interface EventCardProps extends ClubEvent {
   imageOnRight?: boolean
 }
 
-function EventCardBase({ dayLabel, title, description, tags, priceLabel, imageSrc, imageAlt, imageOnRight }: EventCardProps) {
+function EventCardBase({
+  dayLabel,
+  title,
+  description,
+  tags,
+  priceLabel,
+  imageSrc,
+  imageAlt,
+  imageOnRight,
+}: EventCardProps) {
   return (
     <div
       className={`flex flex-col gap-6 border-t border-white/10 py-8 sm:gap-8 sm:py-10 lg:gap-10 lg:py-12 2xl:gap-12 2xl:py-14 ${

@@ -20,7 +20,8 @@ function ConfidentialitePage() {
             href: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32016R0679',
           },
           {
-            label: "Loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés (Légifrance)",
+            label:
+              "Loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés (Légifrance)",
             href: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000886460',
           },
           {
@@ -32,8 +33,8 @@ function ConfidentialitePage() {
       >
         <LegalSection title="Qui traite vos données">
           <p>
-            {COMPANY_NAME_PLACEHOLDER} est responsable du traitement des données personnelles collectées sur ce
-            site, dans le cadre du{' '}
+            {COMPANY_NAME_PLACEHOLDER} est responsable du traitement des données personnelles collectées sur ce site,
+            dans le cadre du{' '}
             <a
               href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32016R0679"
               target="_blank"
@@ -49,16 +50,16 @@ function ConfidentialitePage() {
         <LegalSection title="Données collectées">
           <p>
             Lorsque vous utilisez le formulaire de contact ou de demande de réservation (carré, événement), nous
-            collectons : votre nom, votre adresse email, votre numéro de téléphone, ainsi que les informations
-            relatives à votre demande (date souhaitée, nombre de personnes, formule).
+            collectons : votre nom, votre adresse email, votre numéro de téléphone, ainsi que les informations relatives
+            à votre demande (date souhaitée, nombre de personnes, formule).
           </p>
         </LegalSection>
 
         <LegalSection title="Finalité et base légale">
           <p>
-            Ces données sont utilisées exclusivement pour traiter votre demande de contact ou de réservation, et
-            vous recontacter à ce sujet. Le traitement repose sur l'intérêt légitime de l'établissement à répondre
-            aux demandes qui lui sont adressées, au sens de l'
+            Ces données sont utilisées exclusivement pour traiter votre demande de contact ou de réservation, et vous
+            recontacter à ce sujet. Le traitement repose sur l'intérêt légitime de l'établissement à répondre aux
+            demandes qui lui sont adressées, au sens de l'
             <a
               href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016R0679#d1e2051-1-1"
               target="_blank"
@@ -74,9 +75,9 @@ function ConfidentialitePage() {
         <LegalSection title="Destinataires des données">
           <p>
             Vos données sont accessibles à l'équipe de {COMPANY_NAME_PLACEHOLDER} en charge du traitement des
-            réservations. Elles peuvent également être traitées par nos prestataires techniques (hébergement de
-            base de données, envoi d'emails transactionnels), qui agissent en tant que sous-traitants et
-            n'utilisent ces données à aucune autre fin.
+            réservations. Elles peuvent également être traitées par nos prestataires techniques (hébergement de base de
+            données, envoi d'emails transactionnels), qui agissent en tant que sous-traitants et n'utilisent ces données
+            à aucune autre fin.
           </p>
         </LegalSection>
 
@@ -117,8 +118,8 @@ function ConfidentialitePage() {
             </a>
             , vous disposez d'un droit d'accès, de rectification, d'effacement et de limitation du traitement de vos
             données, ainsi que d'un droit d'opposition. Pour exercer ces droits, contactez-nous à l'adresse{' '}
-            {PRIVACY_CONTACT_EMAIL_PLACEHOLDER}. Vous disposez également du droit d'introduire une réclamation
-            auprès de la{' '}
+            {PRIVACY_CONTACT_EMAIL_PLACEHOLDER}. Vous disposez également du droit d'introduire une réclamation auprès de
+            la{' '}
             <a
               href="https://www.cnil.fr/fr/plaintes"
               target="_blank"

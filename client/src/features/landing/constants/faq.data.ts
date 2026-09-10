@@ -7,7 +7,8 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Faut-il réserver pour le restaurant ?',
-    answer: 'La réservation est recommandée, surtout le week-end. Vous pouvez réserver une table directement par téléphone.',
+    answer:
+      'La réservation est recommandée, surtout le week-end. Vous pouvez réserver une table directement par téléphone.',
   },
   {
     question: 'Y a-t-il un dress code pour le club ?',

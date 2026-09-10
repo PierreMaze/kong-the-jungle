@@ -19,8 +19,7 @@ export const LOGO_VARIANT_TINT: Partial<Record<LogoVariant, string>> = {
 }
 
 /** Variante animée : dégradé ondulant blanc / or bouton / violet bouton. */
-export const LOGO_VARIANT_WAVE_GRADIENT =
-  'linear-gradient(120deg, #f5f5f5 0%, #e8c874 33%, #e08fef 66%, #f5f5f5 100%)'
+export const LOGO_VARIANT_WAVE_GRADIENT = 'linear-gradient(120deg, #f5f5f5 0%, #e8c874 33%, #e08fef 66%, #f5f5f5 100%)'
 
 export const LOGO_VARIANT_SWATCH: Record<LogoVariant, string> = {
   gold: '#c9a24b',

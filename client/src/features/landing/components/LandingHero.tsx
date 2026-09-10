@@ -35,8 +35,8 @@ export function LandingHero() {
         </span>
         <span className="hidden sm:inline">Kong × The Jungle</span>
       </h1>
-      <p className="mt-4 max-w-[46ch] text-sm text-zinc-400 sm:mt-6 sm:text-base lg:mt-8 lg:text-lg xl:max-w-none xl:text-nowrap xl:text-xl">
-        Un seul repaire, deux façons de le vivre. Choisissez votre soirée.
+      <p className="mt-4 max-w-[46ch] text-sm text-zinc-400 sm:mt-6 sm:text-base lg:mt-8 lg:text-lg xl:max-w-none xl:text-xl xl:text-nowrap">
+        Un seul lieu, deux façons de le vivre.
       </p>
     </header>
   )

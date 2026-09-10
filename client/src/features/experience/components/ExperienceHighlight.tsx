@@ -18,7 +18,11 @@ function ExperienceHighlightBase({ theme, photos, index }: ExperienceHighlightPr
   const mosaicPhotos = firstPhoto && secondPhoto ? [firstPhoto, secondPhoto, firstPhoto] : []
 
   return (
-    <section id="experience" className="page-gutter relative w-full py-16 sm:py-20 lg:py-24 2xl:py-28" style={{ backgroundColor }}>
+    <section
+      id="experience"
+      className="page-gutter relative w-full py-16 sm:py-20 lg:py-24 2xl:py-28"
+      style={{ backgroundColor }}
+    >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between sm:gap-12">
           <h2 className="font-display max-w-[16ch] text-4xl leading-[0.98] text-balance text-zinc-100 sm:text-5xl lg:text-6xl 2xl:text-7xl">
@@ -34,7 +38,11 @@ function ExperienceHighlightBase({ theme, photos, index }: ExperienceHighlightPr
                 backgroundColor: 'color-mix(in srgb, var(--theme-accent) 14%, transparent)',
               }}
             >
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--theme-accent-bright)' }} />
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: 'var(--theme-accent-bright)' }}
+              />
               {content.badge}
             </span>
           </div>
@@ -63,11 +71,11 @@ function ExperienceHighlightBase({ theme, photos, index }: ExperienceHighlightPr
         )}
 
         <div className="mt-10 flex flex-col gap-6 border-t border-white/10 pt-8 sm:mt-14 sm:flex-row sm:gap-12 sm:pt-10">
-          <p className="text-sm text-zinc-400 sm:text-base sm:flex-1 lg:text-lg">
+          <p className="text-sm text-zinc-400 sm:flex-1 sm:text-base lg:text-lg">
             <span className="font-semibold text-zinc-100">{content.paragraphLead}</span>
             {content.paragraphLeadRest}
           </p>
-          <p className="text-sm text-zinc-400 sm:text-base sm:flex-1 lg:text-lg">{content.paragraphSecondary}</p>
+          <p className="text-sm text-zinc-400 sm:flex-1 sm:text-base lg:text-lg">{content.paragraphSecondary}</p>
         </div>
       </div>
     </section>

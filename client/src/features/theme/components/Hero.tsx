@@ -1,5 +1,10 @@
 import { THEME_HERO_CONTENT, THEME_HERO_IMAGE, type Theme } from '../constants/theme.constants'
-import { OPENING_HOURS, VENUE_ADDRESS_PLACEHOLDER } from '@/features/contact/constants/contact.constants'
+import {
+  OPENING_HOURS,
+  RESTAURANT_VENUE_SLOTS,
+  VENUE_ADDRESS_PLACEHOLDER,
+} from '@/features/contact/constants/contact.constants'
+import { HoursLabel } from '@/features/contact/components/HoursLabel'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
 
 interface HeroProps {
@@ -61,38 +66,81 @@ export function Hero({ theme }: HeroProps) {
         </p>
 
         <div className="mt-1 flex flex-col items-start gap-5 border-t border-white/10 pt-5 lg:mt-2 lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-10 lg:gap-y-6 lg:pt-6 2xl:w-1/2 2xl:justify-between">
-          <div className="flex flex-wrap gap-x-8 gap-y-5 sm:flex-nowrap sm:gap-x-10">
-            <div>
-              <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
-                {openingHours.days}
-              </p>
-              <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
-                {isRestaurant ? 'Réservation conseillée' : 'Ouvert dès minuit'}
-              </p>
+          {isRestaurant ? (
+            <div className="flex flex-wrap gap-x-8 gap-y-5 sm:gap-x-10">
+              {[
+                RESTAURANT_VENUE_SLOTS.bodega,
+                RESTAURANT_VENUE_SLOTS.restaurantMidi,
+                RESTAURANT_VENUE_SLOTS.restaurantSoir,
+              ].map((slot) => (
+                <div key={slot.name}>
+                  <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
+                    {slot.name}
+                  </p>
+                  <p className="mt-1 inline-flex items-center text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
+                    <HoursLabel value={slot.label} />
+                  </p>
+                </div>
+              ))}
             </div>
-            <div>
-              <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
-                {openingHours.time}
-              </p>
-              <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
-                {isRestaurant ? "Horaires d'ouverture" : '15€ avec conso.'}
-              </p>
+          ) : (
+            <div className="flex flex-wrap gap-x-8 gap-y-5 sm:flex-nowrap sm:gap-x-10">
+              <div>
+                <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
+                  {openingHours.days}
+                </p>
+                <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
+                  Ouvert dès minuit
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
+                  {openingHours.time}
+                </p>
+                <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
+                  15€ avec conso.
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
+                  Bordeaux
+                </p>
+                <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
+                  {VENUE_ADDRESS_PLACEHOLDER}
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">Bordeaux</p>
-              <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
-                {VENUE_ADDRESS_PLACEHOLDER}
-              </p>
-            </div>
-          </div>
+          )}
 
-          <a
-            href={ctaHref}
-            className="inline-block shrink-0 rounded-md px-6 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-black uppercase transition-opacity hover:opacity-90 sm:px-7 sm:py-3.5 sm:text-sm lg:px-8 lg:py-3.5 lg:text-sm 2xl:px-9 2xl:py-4 2xl:text-base"
-            style={{ backgroundColor: 'var(--theme-accent-bright)' }}
-          >
-            {content.ctaLabel}
-          </a>
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            {isRestaurant && (
+              <>
+                <a
+                  href="#bodega"
+                  className="inline-block shrink-0 rounded-md bg-white/10 px-5 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-white uppercase transition-colors hover:bg-[var(--section-tone-2)] hover:text-[var(--theme-accent-bright)] sm:px-6 sm:py-3.5 sm:text-sm"
+                >
+                  Voir la Bodega
+                </a>
+                <a
+                  href="#restaurant"
+                  className="inline-block shrink-0 rounded-md bg-white/10 px-5 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-white uppercase transition-colors hover:bg-[var(--section-tone-2)] hover:text-[var(--theme-accent-bright)] sm:px-6 sm:py-3.5 sm:text-sm"
+                >
+                  Voir le Restaurant
+                </a>
+              </>
+            )}
+            <a
+              href={ctaHref}
+              className={
+                isRestaurant
+                  ? 'inline-block shrink-0 rounded-md px-5 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-black uppercase transition-opacity hover:opacity-90 sm:px-6 sm:py-3.5 sm:text-sm'
+                  : 'inline-block shrink-0 rounded-md px-6 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-black uppercase transition-opacity hover:opacity-90 sm:px-7 sm:py-3.5 sm:text-sm lg:px-8 lg:py-3.5 lg:text-sm 2xl:px-9 2xl:py-4 2xl:text-base'
+              }
+              style={{ backgroundColor: 'var(--theme-accent-bright)' }}
+            >
+              {content.ctaLabel}
+            </a>
+          </div>
         </div>
       </div>
     </header>
