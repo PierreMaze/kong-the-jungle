@@ -18,6 +18,7 @@
   --section-tone-1: #050505;
   --section-tone-2: #040302;
   --section-tone-3: #050403;
+  --separator-tone: #070706;
 }
 
 /* Header un peu plus haut en desktop pour laisser le contenu respirer verticalement. */
@@ -38,6 +39,8 @@
   --section-tone-1: #050505;
   --section-tone-2: #040302;
   --section-tone-3: #050403;
+  /* Fond du séparateur entre offres — plus clair que les tons de section pour marquer nettement la rupture */
+  --separator-tone: #070706;
 }
 
 /* Thème Club : violet néon */
@@ -51,6 +54,8 @@
   --section-tone-1: #030303;
   --section-tone-2: #050505;
   --section-tone-3: #020202;
+  /* Fond du séparateur entre offres — plus clair que les tons de section pour marquer nettement la rupture */
+  --separator-tone: #070609;
 }
 
 *,

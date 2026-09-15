@@ -9,7 +9,7 @@ function OfferSeparatorBase() {
   return (
     <div
       className="page-gutter w-full py-14 text-center sm:py-20 lg:py-24"
-      style={{ backgroundColor: 'var(--section-tone-2)' }}
+      style={{ backgroundColor: 'var(--separator-tone)' }}
     >
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4">
         <span

@@ -35,7 +35,7 @@ function RestaurantPage() {
       <CtaVideoBanner
         videoSrc="/img/paralax-restau.mp4"
         title="Réservez votre table"
-        ctaLabel="Réserver une table"
+        ctaLabel="Réservé"
         ctaHref={`tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`}
       />
 
