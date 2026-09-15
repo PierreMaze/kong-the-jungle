@@ -1,13 +1,13 @@
-import { memo } from 'react'
+import { memo, type ReactNode } from 'react'
 
 interface InfoMarqueeProps {
-  items: string[]
+  items: ReactNode[]
 }
 
 /** Répété plusieurs fois pour garantir que le track dépasse toujours la largeur de l'écran, même en 2xl. */
 const REPEAT_COUNT = 6
 
-function MarqueeTrack({ items }: { items: string[] }) {
+function MarqueeTrack({ items }: { items: ReactNode[] }) {
   return (
     <span className="marquee-track flex shrink-0 items-center text-[11px] font-bold tracking-[0.18em] text-black uppercase sm:text-xs lg:text-sm">
       {Array.from({ length: REPEAT_COUNT }, (_, repeatIndex) =>

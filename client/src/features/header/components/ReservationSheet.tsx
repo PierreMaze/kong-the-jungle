@@ -30,7 +30,7 @@ export function ReservationSheet({ open, onClose }: ReservationSheetProps) {
   return (
     <>
       <div
-        className="animate-fade-in fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm"
+        className="animate-fade-in fixed-layer z-[70] bg-black/70 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -38,7 +38,7 @@ export function ReservationSheet({ open, onClose }: ReservationSheetProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Choisir une réservation"
-        className="animate-slide-up fixed inset-x-0 bottom-0 z-[80] rounded-t-2xl border-t border-white/10 bg-zinc-950 px-6 pt-6 pb-8 sm:mx-auto sm:max-w-lg sm:px-8 sm:pb-10"
+        className="animate-slide-up fixed-layer top-auto right-0 z-[80] max-h-[100dvh] overflow-y-auto rounded-t-2xl border-t border-white/10 bg-zinc-950 px-6 pt-6 pb-8 sm:mx-auto sm:max-w-lg sm:px-8 sm:pb-10"
       >
         <div className="mb-6 flex items-center justify-between">
           <h2 className="font-display text-xl text-zinc-100 sm:text-2xl">Réserver</h2>
@@ -55,7 +55,7 @@ export function ReservationSheet({ open, onClose }: ReservationSheetProps) {
           <a
             href={`tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`}
             onClick={onClose}
-            className="flex flex-col gap-1 rounded-lg border border-white/10 px-5 py-4 transition-colors hover:border-[#e8c874] hover:bg-[#e8c874]/10"
+            className="flex flex-col gap-1 rounded-lg border border-white/10 px-5 py-4 transition-colors hover:border-[var(--theme-accent-bright)] hover:bg-[var(--theme-accent-bright)]/10"
           >
             <span className="font-display text-lg text-zinc-100">Une table au restaurant</span>
             <span className="text-sm text-zinc-400">Appeler pour réserver</span>

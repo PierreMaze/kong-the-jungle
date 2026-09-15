@@ -1,8 +1,8 @@
 import { create } from 'zustand'
 
-export type LogoVariant = 'gold' | 'white' | 'yellow' | 'purple' | 'wave'
+export type LogoVariant = 'gold' | 'white' | 'yellow' | 'purple' | 'wave' | 'waveGreen'
 
-export const LOGO_VARIANT_ORDER: LogoVariant[] = ['gold', 'white', 'yellow', 'purple', 'wave']
+export const LOGO_VARIANT_ORDER: LogoVariant[] = ['gold', 'white', 'yellow', 'purple', 'wave', 'waveGreen']
 
 export const LOGO_VARIANT_SRC: Record<LogoVariant, string> = {
   gold: '/img/logonobg.png',
@@ -10,6 +10,7 @@ export const LOGO_VARIANT_SRC: Record<LogoVariant, string> = {
   yellow: '/img/logonobgwhite.png',
   purple: '/img/logonobgwhite.png',
   wave: '/img/logonobgwhite.png',
+  waveGreen: '/img/logonobgwhite.png',
 }
 
 /** Variantes teintées via masque CSS (basé sur l'alpha du logo blanc) plutôt qu'une image dédiée. */
@@ -18,8 +19,11 @@ export const LOGO_VARIANT_TINT: Partial<Record<LogoVariant, string>> = {
   purple: '#e08fef',
 }
 
-/** Variante animée : dégradé ondulant blanc / or bouton / violet bouton. */
-export const LOGO_VARIANT_WAVE_GRADIENT = 'linear-gradient(120deg, #f5f5f5 0%, #e8c874 33%, #e08fef 66%, #f5f5f5 100%)'
+/** Variantes animées : dégradé ondulant blanc / jaune ou vert olive / violet. */
+export const LOGO_VARIANT_GRADIENT: Partial<Record<LogoVariant, string>> = {
+  wave: 'linear-gradient(120deg, #f5f5f5 0%, #e8c874 33%, #e08fef 66%, #f5f5f5 100%)',
+  waveGreen: 'linear-gradient(120deg, #f5f5f5 0%, #9cb56e 33%, #e08fef 66%, #f5f5f5 100%)',
+}
 
 export const LOGO_VARIANT_SWATCH: Record<LogoVariant, string> = {
   gold: '#c9a24b',
@@ -27,6 +31,7 @@ export const LOGO_VARIANT_SWATCH: Record<LogoVariant, string> = {
   yellow: '#e8c874',
   purple: '#e08fef',
   wave: '#e8c874',
+  waveGreen: '#9cb56e',
 }
 
 export const LOGO_VARIANT_LABEL: Record<LogoVariant, string> = {
@@ -35,6 +40,7 @@ export const LOGO_VARIANT_LABEL: Record<LogoVariant, string> = {
   yellow: 'jaune',
   purple: 'violet',
   wave: 'ondulant',
+  waveGreen: 'ondulant vert',
 }
 
 interface LogoVariantState {

@@ -1,3 +1,5 @@
+import { DayRange } from './DayRange'
+
 /** Barre verticale fine — sépare les jours de l'heure sans point. */
 export function HoursDot() {
   return <span aria-hidden="true" className="mx-2.5 inline-block h-[0.85em] w-px shrink-0 translate-y-px bg-zinc-500" />
@@ -12,7 +14,7 @@ interface HoursLabelProps {
 /**
  * Rend un libellé d'horaires : chaque « · » devient une puce ronde CSS,
  * le « / » entre deux plages reste un caractère, légèrement agrandi.
- * Ex. « Lun → Ven · 12h - 14h / Ven → Sam · 20h - 00h ».
+ * Ex. « Lundi au Vendredi · 12h – 14h / Vendredi au Samedi · 20h – 00h ».
  */
 export function HoursLabel({ value, className }: HoursLabelProps) {
   const tokens = value.split(/ ([·/]) /)
@@ -29,9 +31,11 @@ export function HoursLabel({ value, className }: HoursLabelProps) {
             </span>
           )
         return (
-          <span key={`part-${i}`} className={`whitespace-nowrap${className ? ` ${className}` : ''}`}>
-            {token}
-          </span>
+          <DayRange
+            key={`part-${i}`}
+            value={token}
+            className={`whitespace-nowrap${className ? ` ${className}` : ''}`}
+          />
         )
       })}
     </>

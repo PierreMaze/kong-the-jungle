@@ -9,8 +9,8 @@ describe('OfferSection', () => {
     render(<OfferSection offer="bodega" index={0} />)
 
     expect(screen.getByRole('heading', { name: /la bodega/i })).toBeInTheDocument()
-    // le libellé d'horaires est découpé autour des séparateurs « · » / « / » — on vérifie les segments
-    for (const part of OFFERS.bodega.hoursLabel.split(/ [·/] /)) {
+    // HoursLabel découpe sur « · » : on vérifie donc chaque fragment de texte réellement rendu.
+    for (const part of OFFERS.bodega.hoursLabels.flatMap((label) => label.split(' · ')).map((p) => p.trim())) {
       expect(screen.getByText(part)).toBeInTheDocument()
     }
     expect(screen.getByRole('link', { name: /réserver à la bodega/i })).toHaveAttribute(
@@ -21,13 +21,15 @@ describe('OfferSection', () => {
 
   it('ancre la section sur l’identifiant de l’offre', () => {
     const { container } = render(<OfferSection offer="restaurant" index={1} />)
-    expect(container.querySelector('section#restaurant')).not.toBeNull()
+    expect(container.querySelector('section#le-restaurant')).not.toBeNull()
   })
 
-  it('rend les segments du libellé d’horaires du Restaurant', () => {
+  it('rend une pastille par créneau du Restaurant', () => {
     render(<OfferSection offer="restaurant" index={1} />)
-    for (const part of OFFERS.restaurant.hoursLabel.split(/ [·/] /)) {
-      expect(screen.getByText(part)).toBeInTheDocument()
+
+    expect(OFFERS.restaurant.hoursLabels).toHaveLength(2)
+    for (const part of OFFERS.restaurant.hoursLabels.flatMap((label) => label.split(' · ')).map((p) => p.trim())) {
+      expect(screen.getAllByText(part).length).toBeGreaterThan(0)
     }
   })
 

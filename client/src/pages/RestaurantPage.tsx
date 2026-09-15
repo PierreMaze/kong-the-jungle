@@ -4,6 +4,7 @@ import { Footer } from '@/layout/Footer'
 import { Hero } from '@/features/theme/components/Hero'
 import { OfferSection } from '@/features/menu/components/OfferSection'
 import { OfferSeparator } from '@/features/menu/components/OfferSeparator'
+import { ServiceDoors } from '@/features/menu/components/ServiceDoors'
 import { ExperienceHighlight } from '@/features/experience/components/ExperienceHighlight'
 import { RESTAURANT_GALLERY_PHOTOS } from '@/features/galerie/constants/gallery.data'
 import { ContactInfo } from '@/features/contact/components/ContactInfo'
@@ -15,7 +16,7 @@ import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip
 
 function RestaurantPage() {
   useEffect(() => {
-    document.title = 'Restaurant — Kong × The Jungle'
+    document.title = 'La Restauration — Kong × The Jungle'
   }, [])
 
   return (
@@ -23,15 +24,16 @@ function RestaurantPage() {
       <Hero theme="restaurant" />
       <InfoMarquee items={RESTAURANT_MARQUEE_ITEMS} />
 
-      <OfferSection offer="bodega" index={0} />
-      <OfferSeparator />
-      <OfferSection offer="restaurant" index={1} />
+      <ServiceDoors />
 
-      <ExperienceHighlight theme="restaurant" photos={RESTAURANT_GALLERY_PHOTOS} index={2} />
+      <ExperienceHighlight theme="restaurant" photos={RESTAURANT_GALLERY_PHOTOS} index={1} />
+
+      <OfferSection offer="bodega" index={2} />
+      <OfferSeparator />
+      <OfferSection offer="restaurant" index={3} />
 
       <CtaVideoBanner
         videoSrc="/img/paralax-restau.mp4"
-        eyebrow="La Bodega"
         title="Réservez votre table"
         ctaLabel="Réserver une table"
         ctaHref={`tel:${VIP_PHONE_NUMBER_PLACEHOLDER}`}

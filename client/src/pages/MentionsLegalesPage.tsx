@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { PageShell } from '@/layout/PageShell'
 import { Footer } from '@/layout/Footer'
 import { LegalPage, LegalSection } from '@/features/legal/components/LegalPage'
-import { VENUE_ADDRESS_PLACEHOLDER } from '@/features/contact/constants/contact.constants'
+import { VENUE_ADDRESS } from '@/features/contact/constants/contact.constants'
 import {
   COMPANY_NAME_PLACEHOLDER,
   COMPANY_LEGAL_FORM_PLACEHOLDER,
@@ -54,7 +54,7 @@ function MentionsLegalesPage() {
           <p>Capital social : {COMPANY_CAPITAL_PLACEHOLDER}</p>
           <p>SIRET : {COMPANY_SIRET_PLACEHOLDER}</p>
           <p>RCS : {COMPANY_RCS_PLACEHOLDER}</p>
-          <p>Siège social : {VENUE_ADDRESS_PLACEHOLDER}</p>
+          <p>Siège social : {VENUE_ADDRESS}</p>
           <p>Contact : {PRIVACY_CONTACT_EMAIL_PLACEHOLDER}</p>
         </LegalSection>
 

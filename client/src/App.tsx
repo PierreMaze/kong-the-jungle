@@ -12,7 +12,7 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route index element={<HomePage />} />
-        <Route path="restaurant" element={<RestaurantPage />} />
+        <Route path="restauration" element={<RestaurantPage />} />
         <Route path="club" element={<ClubPage />} />
         <Route path="mentions-legales" element={<MentionsLegalesPage />} />
         <Route path="confidentialite" element={<ConfidentialitePage />} />

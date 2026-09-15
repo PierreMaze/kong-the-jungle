@@ -5,7 +5,7 @@ function MenuCategoryBase({ title, dishes }: MenuCategoryData) {
   return (
     <div>
       <h3
-        className="font-display mb-5 text-lg tracking-wide uppercase sm:mb-6 sm:text-xl lg:text-2xl 2xl:text-3xl"
+        className="font-display mb-5 text-lg tracking-wide sm:mb-6 sm:text-xl lg:text-2xl 2xl:text-3xl"
         style={{ color: 'var(--theme-accent)' }}
       >
         {title}

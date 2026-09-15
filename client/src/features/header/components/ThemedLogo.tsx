@@ -1,7 +1,7 @@
 import {
   LOGO_VARIANT_SRC,
   LOGO_VARIANT_TINT,
-  LOGO_VARIANT_WAVE_GRADIENT,
+  LOGO_VARIANT_GRADIENT,
   useLogoVariantStore,
 } from '../store/logoVariantStore'
 
@@ -13,16 +13,16 @@ export function ThemedLogo({ className }: ThemedLogoProps) {
   const variant = useLogoVariantStore((state) => state.variant)
   const logoSrc = LOGO_VARIANT_SRC[variant]
   const tint = LOGO_VARIANT_TINT[variant]
-  const isWave = variant === 'wave'
+  const gradient = LOGO_VARIANT_GRADIENT[variant]
 
-  if (tint || isWave) {
+  if (tint || gradient) {
     return (
       <span
         aria-hidden="true"
-        className={`${className ?? ''} ${isWave ? 'animate-logo-wave' : ''}`}
+        className={`${className ?? ''} ${gradient ? 'animate-logo-wave' : ''}`}
         style={{
           display: 'inline-block',
-          background: isWave ? LOGO_VARIANT_WAVE_GRADIENT : tint,
+          background: gradient ?? tint,
           WebkitMaskImage: `url(${logoSrc})`,
           maskImage: `url(${logoSrc})`,
           WebkitMaskSize: 'contain',

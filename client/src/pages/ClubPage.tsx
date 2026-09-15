@@ -15,7 +15,7 @@ import { CLUB_MARQUEE_ITEMS } from '@/constants/marquee.data'
 
 function ClubPage() {
   useEffect(() => {
-    document.title = 'The Jungle — Kong × The Jungle'
+    document.title = 'Kong — Kong × The Jungle'
   }, [])
 
   return (

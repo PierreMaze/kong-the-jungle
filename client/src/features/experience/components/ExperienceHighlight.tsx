@@ -25,24 +25,21 @@ function ExperienceHighlightBase({ theme, photos, index }: ExperienceHighlightPr
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between sm:gap-12">
-          <h2 className="font-display max-w-[16ch] text-4xl leading-[0.98] text-balance text-zinc-100 sm:text-5xl lg:text-6xl 2xl:text-7xl">
+          <h2 className="font-display max-w-[16ch] min-w-0 text-4xl leading-[0.98] text-balance text-zinc-100 sm:text-5xl lg:text-6xl 2xl:text-7xl">
             {content.title}
           </h2>
-          <div className="flex max-w-[40ch] shrink-0 flex-col items-start gap-4 sm:items-end sm:text-right">
+          {/* `shrink-0` + `max-w-[40ch]` débordait en tablette : le bloc ne pouvait pas se réduire
+              sous la largeur disponible. `min-w-0` + shrink par défaut le laisse s'adapter. */}
+          <div className="flex w-full max-w-[40ch] min-w-0 flex-col items-start gap-4 sm:items-end sm:text-right">
             <p className="text-sm text-zinc-400 sm:text-base lg:text-lg">{content.intro}</p>
             <span
-              className="inline-flex items-center gap-1.5 self-start rounded-full border px-4 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase backdrop-blur-sm sm:self-end sm:text-xs"
+              className="inline-flex items-center self-start rounded-full border px-4 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase backdrop-blur-sm sm:self-end sm:text-xs"
               style={{
                 borderColor: 'var(--theme-accent)',
                 color: 'var(--theme-accent-bright)',
                 backgroundColor: 'color-mix(in srgb, var(--theme-accent) 14%, transparent)',
               }}
             >
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full"
-                style={{ backgroundColor: 'var(--theme-accent-bright)' }}
-              />
               {content.badge}
             </span>
           </div>

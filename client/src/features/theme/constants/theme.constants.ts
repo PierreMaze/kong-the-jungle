@@ -17,7 +17,7 @@ export interface ThemeHeroContent {
   title: string
   /** Titre complet, réservé aux très grands écrans (2xl / Desktop 2K) où la place ne manque pas. */
   titleFull: string
-  /** Titre court affiché en mobile uniquement, quand le titre complet casse mal sur une largeur étroite. */
+  /** Titre affiché en mobile. Un `\n` force une césure en deux lignes sur les écrans étroits. */
   titleMobile: string
   subtitle: string
   ctaLabel: string
@@ -25,16 +25,16 @@ export interface ThemeHeroContent {
 
 export const THEME_HERO_CONTENT: Record<Theme, ThemeHeroContent> = {
   restaurant: {
-    eyebrow: 'Kong × The Jungle — Avant minuit',
+    eyebrow: 'The Jungle — avant minuit',
     title: 'Restauration',
     titleFull: 'Restauration',
-    titleMobile: 'Restauration',
+    titleMobile: 'Restau\nration',
     subtitle:
-      'La Bodega pour un verre et des tapas dès 17h. Le Restaurant pour une vraie table le midi et les vendredis-samedis soir. Un seul lieu, deux façons de le vivre.',
+      'Sous le mur végétal, la jungle se met à table dès le déjeuner. Tapas au comptoir, cuisine traditionnelle en salle et planches à partager jusque tard — deux concepts, un seul décor.',
     ctaLabel: 'Réserver',
   },
   club: {
-    eyebrow: 'The Jungle - Après minuit',
+    eyebrow: 'Kong — après minuit',
     title: 'Le Club',
     titleFull: 'Le Club',
     titleMobile: 'Le Club',

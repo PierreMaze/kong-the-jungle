@@ -8,7 +8,7 @@ interface ProgramSectionProps {
 
 export function ProgramSection({ index }: ProgramSectionProps) {
   return (
-    <SectionShell id="programme" eyebrow="The Jungle" title="Nos soirées" index={index}>
+    <SectionShell id="programme" eyebrow="Kong" title="Nos soirées" index={index}>
       <div className="border-b border-white/10">
         {CLUB_EVENTS.map((event, eventIndex) => (
           <EventCard key={event.id} {...event} imageOnRight={eventIndex % 2 === 1} />

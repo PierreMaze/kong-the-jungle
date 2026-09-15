@@ -1,15 +1,7 @@
 @import 'tailwindcss';
 
-@font-face {
-  font-family: 'Archivo Black';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/ArchivoBlack-Regular.woff2') format('woff2');
-}
-
 :root {
-  --font-display: 'Archivo Black', 'Arial Black', 'Segoe UI', sans-serif;
+  --font-display: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', system-ui, sans-serif;
 
   --site-header-h: 64px;
@@ -18,21 +10,28 @@
   --color-ground: #050403;
   --color-ground-club: #030303;
 
-  /* Identité neutre (pages sans thème restaurant/club dédié, ex. la landing) — reprend l'or de la marque */
-  --theme-accent: #c9a24b;
-  --theme-accent-bright: #e8c874;
-  --theme-glow: rgba(201, 162, 75, 0.16);
+  /* Identité neutre (pages sans thème restaurant/club dédié, ex. la landing) — vert olive */
+  --theme-accent: #8fa768;
+  --theme-accent-bright: #9cb56e;
+  --theme-glow: rgba(107, 125, 74, 0.18);
   --theme-ground: var(--color-ground);
   --section-tone-1: #050505;
   --section-tone-2: #040302;
   --section-tone-3: #050403;
 }
 
-/* Thème Restaurant : or chaud */
+/* Header un peu plus haut en desktop pour laisser le contenu respirer verticalement. */
+@media (min-width: 768px) {
+  :root {
+    --site-header-h: 80px;
+  }
+}
+
+/* Thème Restaurant : vert olive */
 [data-theme='restaurant'] {
-  --theme-accent: #c9a24b;
-  --theme-accent-bright: #e8c874;
-  --theme-glow: rgba(201, 162, 75, 0.16);
+  --theme-accent: #8fa768;
+  --theme-accent-bright: #9cb56e;
+  --theme-glow: rgba(107, 125, 74, 0.18);
   --theme-ground: var(--color-ground);
 
   /* Teintes de section en alternance — noir/gris quasi-neutre, façon Le Cercle */
@@ -58,6 +57,12 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Preflight de Tailwind remet `cursor: default` sur les boutons — on veut le pointeur partout,
+   sauf sur un bouton explicitement désactivé. */
+button:not(:disabled) {
+  cursor: pointer;
 }
 
 html,
@@ -87,11 +92,47 @@ body {
 
 .font-display {
   font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* Libre Baskerville ne propose pas de graisse Black (900) — un fin contour par-dessus le bold
+   simule visuellement une graisse plus dense sans changer de police. */
+.font-display-black {
+  -webkit-text-stroke: 0.5px currentColor;
+}
+
+/* Titre du Hero façon enseigne néon : remplissage semi-transparent de la couleur du thème,
+   contour plus clair et halo diffus en couches — la couleur suit --theme-accent-bright, donc
+   la palette (jaune/vert en restaurant, rose en club) se répercute automatiquement ici. */
+.hero-title {
+  /* oklch(from …) garde la teinte (h) et la chroma (c) de la couleur du thème et ne réduit que la
+     luminosité (l) — comme une échelle Tailwind (ex. amber-300 → amber-800) plutôt qu'un mélange
+     vers le noir, qui aurait terni la couleur au lieu de l'assombrir. */
+  color: oklch(from var(--theme-accent-bright) calc(l * 0.6) c h);
+  -webkit-text-stroke: 4.5px color-mix(in srgb, var(--theme-accent-bright) 90%, white 10%);
+  text-shadow:
+    0 0 6px color-mix(in srgb, var(--theme-accent-bright) 85%, white 15%),
+    0 0 20px var(--theme-accent-bright),
+    0 0 48px var(--theme-glow),
+    0 0 96px var(--theme-glow);
 }
 
 /* Marge latérale commune à tout le contenu (Hero compris) — grandit avec l'écran puis se plafonne, façon Le Cercle. */
 .page-gutter {
   padding-inline: clamp(1.5rem, 12vw, 22rem);
+}
+
+/* Calque fixe plein écran, mais borné à la largeur du DOCUMENT et non du viewport.
+   `inset-0`, `w-screen` et `100vw` incluent la gouttière de la barre de défilement (52px sur
+   iPad mini) : tout calque ainsi dimensionné débordait en bande verticale sur la droite. */
+@layer components {
+  .fixed-layer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+  }
 }
 
 /* Le Hero porte un titre bien plus large que le corps de page : sous 2xl on lui laisse

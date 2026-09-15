@@ -8,7 +8,7 @@ interface DrinksMenuSectionProps {
 
 export function DrinksMenuSection({ index }: DrinksMenuSectionProps) {
   return (
-    <SectionShell id="carte-boissons" eyebrow="The Jungle" title="La carte des boissons" index={index}>
+    <SectionShell id="carte-boissons" eyebrow="Club — Kong" title="La carte" index={index}>
       <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-3 lg:gap-14 2xl:gap-16">
         {CLUB_DRINK_CATEGORIES.map((category) => (
           <MenuCategory key={category.id} {...category} />

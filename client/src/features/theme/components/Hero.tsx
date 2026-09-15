@@ -1,10 +1,5 @@
 import { THEME_HERO_CONTENT, THEME_HERO_IMAGE, type Theme } from '../constants/theme.constants'
-import {
-  OPENING_HOURS,
-  RESTAURANT_VENUE_SLOTS,
-  VENUE_ADDRESS_PLACEHOLDER,
-} from '@/features/contact/constants/contact.constants'
-import { HoursLabel } from '@/features/contact/components/HoursLabel'
+import { OPENING_HOURS, VENUE_ADDRESS } from '@/features/contact/constants/contact.constants'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
 
 interface HeroProps {
@@ -29,7 +24,7 @@ export function Hero({ theme }: HeroProps) {
         alt=""
         aria-hidden="true"
         fetchPriority="high"
-        className="fixed inset-0 -z-10 h-[100svh] w-full object-cover"
+        className="fixed-layer -z-10 h-[100svh] object-cover"
       />
 
       {/* Overlay propre au Hero (pas fixed) — scrolle avec lui, ne déborde jamais sur les sections suivantes.
@@ -53,11 +48,16 @@ export function Hero({ theme }: HeroProps) {
         <p className="text-xs font-bold tracking-[0.3em] text-white uppercase sm:text-lg lg:text-xl 2xl:text-2xl">
           {content.eyebrow}
         </p>
-        <h1
-          className="hero-title font-display max-w-[22ch] text-5xl leading-[0.95] text-balance uppercase sm:text-7xl sm:whitespace-nowrap md:text-8xl lg:text-[6.5rem] xl:text-[8.5rem] 2xl:text-[13rem]"
-          style={{ color: 'var(--theme-accent-bright)' }}
-        >
-          <span className="sm:hidden">{content.titleMobile}</span>
+        <h1 className="hero-title font-display max-w-[22ch] text-[min(4.5rem,16vw)] leading-[0.95] text-balance uppercase sm:text-[min(4.5rem,8.5vw)] sm:whitespace-nowrap md:text-[min(6rem,8.5vw)] lg:text-[min(6.5rem,8.5vw)] xl:text-[min(8.5rem,8.5vw)] 2xl:text-[min(13rem,8vw)]">
+          {/* En mobile, le mot est coupé en deux lignes via un saut de ligne dédié, tout en restant
+              un seul mot dans le flux texte — un lecteur d'écran lit « Restauration », pas deux fragments. */}
+          <span className="sm:hidden">
+            {content.titleMobile.split('\n').map((line, i) => (
+              <span key={line} className={i > 0 ? 'block' : undefined}>
+                {line}
+              </span>
+            ))}
+          </span>
           <span className="hidden sm:inline 2xl:hidden">{content.title}</span>
           <span className="hidden 2xl:inline">{content.titleFull}</span>
         </h1>
@@ -65,31 +65,33 @@ export function Hero({ theme }: HeroProps) {
           {content.subtitle}
         </p>
 
-        <div className="mt-1 flex flex-col items-start gap-5 border-t border-white/10 pt-5 lg:mt-2 lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-10 lg:gap-y-6 lg:pt-6 2xl:w-1/2 2xl:justify-between">
-          {isRestaurant ? (
-            <div className="flex flex-wrap gap-x-8 gap-y-5 sm:gap-x-10">
-              {[
-                RESTAURANT_VENUE_SLOTS.bodega,
-                RESTAURANT_VENUE_SLOTS.restaurantMidi,
-                RESTAURANT_VENUE_SLOTS.restaurantSoir,
-              ].map((slot) => (
-                <div key={slot.name}>
-                  <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
-                    {slot.name}
-                  </p>
-                  <p className="mt-1 inline-flex items-center text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
-                    <HoursLabel value={slot.label} />
-                  </p>
-                </div>
-              ))}
+        {/* Restaurant : adresse puis boutons en dessous, en colonne à toutes les tailles.
+            Club : les trois colonnes d'infos et le CTA tiennent sur une même ligne dès lg. */}
+        <div
+          className={
+            isRestaurant
+              ? 'mt-1 flex flex-col items-start gap-5 pt-5 lg:mt-2 lg:gap-6 lg:pt-6'
+              : 'mt-1 flex flex-col items-start gap-5 pt-5 lg:mt-2 lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-10 lg:gap-y-6 lg:pt-6 2xl:w-1/2 2xl:justify-between'
+          }
+        >
+          {isRestaurant && (
+            <div>
+              <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
+                Le Haillan
+              </p>
+              <p className="mt-1 text-[10px] tracking-[0.14em] text-zinc-300 uppercase sm:text-[11px]">
+                {VENUE_ADDRESS}
+              </p>
             </div>
-          ) : (
-            <div className="flex flex-wrap gap-x-8 gap-y-5 sm:flex-nowrap sm:gap-x-10">
+          )}
+
+          {!isRestaurant && (
+            <div className="flex flex-wrap gap-x-8 gap-y-5 sm:gap-x-10 xl:flex-nowrap">
               <div>
                 <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
                   {openingHours.days}
                 </p>
-                <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
+                <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-300 uppercase sm:text-[11px]">
                   Ouvert dès minuit
                 </p>
               </div>
@@ -97,48 +99,47 @@ export function Hero({ theme }: HeroProps) {
                 <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
                   {openingHours.time}
                 </p>
-                <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
+                <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-300 uppercase sm:text-[11px]">
                   15€ avec conso.
                 </p>
               </div>
               <div>
                 <p className="font-display text-lg whitespace-nowrap text-zinc-100 sm:text-xl lg:text-xl 2xl:text-2xl">
-                  Bordeaux
+                  Le Haillan
                 </p>
-                <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-400 uppercase sm:text-[11px]">
-                  {VENUE_ADDRESS_PLACEHOLDER}
+                <p className="mt-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-zinc-300 uppercase sm:text-[11px]">
+                  {VENUE_ADDRESS}
                 </p>
               </div>
             </div>
           )}
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            {isRestaurant && (
-              <>
-                <a
-                  href="#bodega"
-                  className="inline-block shrink-0 rounded-md bg-white/10 px-5 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-white uppercase transition-colors hover:bg-[var(--section-tone-2)] hover:text-[var(--theme-accent-bright)] sm:px-6 sm:py-3.5 sm:text-sm"
-                >
-                  Voir la Bodega
-                </a>
-                <a
-                  href="#restaurant"
-                  className="inline-block shrink-0 rounded-md bg-white/10 px-5 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-white uppercase transition-colors hover:bg-[var(--section-tone-2)] hover:text-[var(--theme-accent-bright)] sm:px-6 sm:py-3.5 sm:text-sm"
-                >
-                  Voir le Restaurant
-                </a>
-              </>
-            )}
             <a
               href={ctaHref}
-              className={
-                isRestaurant
-                  ? 'inline-block shrink-0 rounded-md px-5 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-black uppercase transition-opacity hover:opacity-90 sm:px-6 sm:py-3.5 sm:text-sm'
-                  : 'inline-block shrink-0 rounded-md px-6 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-black uppercase transition-opacity hover:opacity-90 sm:px-7 sm:py-3.5 sm:text-sm lg:px-8 lg:py-3.5 lg:text-sm 2xl:px-9 2xl:py-4 2xl:text-base'
-              }
+              className="inline-block shrink-0 rounded-md px-6 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-black uppercase transition-opacity hover:opacity-90 sm:text-sm"
               style={{ backgroundColor: 'var(--theme-accent-bright)' }}
             >
               {content.ctaLabel}
+            </a>
+
+            <a
+              href={isRestaurant ? '#decouvrir' : '#experience'}
+              className="group inline-flex shrink-0 items-center gap-2 rounded-md bg-white/10 px-6 py-3 text-xs font-bold tracking-[0.16em] whitespace-nowrap text-white uppercase transition-colors hover:bg-white/20 sm:text-sm"
+            >
+              Découvrir
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5"
+              >
+                <path d="M12 5v14M19 12l-7 7-7-7" />
+              </svg>
             </a>
           </div>
         </div>

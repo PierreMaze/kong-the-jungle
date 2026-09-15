@@ -9,7 +9,7 @@ export function AmbientBackground({ theme }: AmbientBackgroundProps) {
   const imageSrc = THEME_HERO_IMAGE[theme]
 
   return (
-    <div className="fixed inset-0 -z-20" aria-hidden="true">
+    <div className="fixed-layer -z-20" aria-hidden="true">
       <img key={imageSrc} src={imageSrc} alt="" className="h-full w-full object-cover" />
       <div
         className="absolute inset-0"

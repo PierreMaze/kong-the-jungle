@@ -10,11 +10,17 @@ describe('Hero', () => {
     expect(cta).toHaveAttribute('href', expect.stringMatching(/^tel:/))
   })
 
-  it('propose les ancres vers La Bodega et Le Restaurant en thème restaurant', () => {
+  it('porte le CTA de réservation et l’ancre de descente — pas d’accès direct aux services', () => {
     render(<Hero theme="restaurant" />)
 
-    expect(screen.getByRole('link', { name: /voir la bodega/i })).toHaveAttribute('href', '#bodega')
-    expect(screen.getByRole('link', { name: /voir le restaurant/i })).toHaveAttribute('href', '#restaurant')
+    expect(screen.getAllByRole('link')).toHaveLength(2)
+    expect(screen.getByRole('link', { name: /découvrir/i })).toHaveAttribute('href', '#decouvrir')
+  })
+
+  it('pointe l’ancre de descente vers la section expérience en thème club', () => {
+    render(<Hero theme="club" />)
+
+    expect(screen.getByRole('link', { name: /découvrir/i })).toHaveAttribute('href', '#experience')
   })
 
   it('affiche le CTA tel: pour la réservation de carré en thème club', () => {

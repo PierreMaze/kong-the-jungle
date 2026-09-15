@@ -36,15 +36,21 @@ function OfferSectionBase({ offer, index }: OfferSectionProps) {
             <h2 className="font-display mb-4 text-3xl text-balance text-zinc-100 uppercase sm:text-4xl lg:text-5xl 2xl:text-6xl">
               {content.title}
             </h2>
-            <span
-              className="mb-5 inline-flex items-center self-start rounded-full border px-4 py-1.5 text-[11px] font-semibold tracking-[0.1em] uppercase sm:text-xs"
-              style={{
-                borderColor: 'var(--theme-accent)',
-                color: 'var(--theme-accent-bright)',
-              }}
-            >
-              <HoursLabel value={content.hoursLabel} />
-            </span>
+            <div className="mb-5 flex flex-wrap items-center gap-2 self-start">
+              {content.hoursLabels.map((slot) => (
+                <span
+                  key={slot}
+                  className="inline-flex items-center rounded-full border px-4 py-1.5 text-[11px] font-semibold tracking-[0.1em] uppercase backdrop-blur-sm sm:text-xs"
+                  style={{
+                    borderColor: 'var(--theme-accent)',
+                    color: 'var(--theme-accent-bright)',
+                    backgroundColor: 'color-mix(in srgb, var(--theme-accent) 14%, transparent)',
+                  }}
+                >
+                  <HoursLabel value={slot} />
+                </span>
+              ))}
+            </div>
             <p className="max-w-[46ch] text-sm text-zinc-400 sm:text-base lg:text-lg">{content.lede}</p>
             <a
               href={ctaHref}
@@ -67,7 +73,8 @@ function OfferSectionBase({ offer, index }: OfferSectionProps) {
         </div>
 
         <OfferMenu
-          title={`La carte ${content.shortName}`}
+          name={content.shortName}
+          brand="The Jungle"
           categories={content.menu}
           toggleLabel={`Voir toute la carte ${content.shortName}`}
         />
