@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
 import { PageShell } from '@/layout/PageShell'
+import { PageMeta } from '@/features/seo/components/PageMeta'
+import { buildNightClubJsonLd, toJsonLdGraph } from '@/features/seo/lib/structuredData'
 import { Footer } from '@/layout/Footer'
 import { Hero } from '@/features/theme/components/Hero'
 import { VideoParallaxBanner } from '@/features/theme/components/VideoParallaxBanner'
@@ -13,13 +14,12 @@ import { SectionShell } from '@/components/SectionShell'
 import { InfoMarquee } from '@/layout/InfoMarquee'
 import { CLUB_MARQUEE_ITEMS } from '@/constants/marquee.data'
 
-function ClubPage() {
-  useEffect(() => {
-    document.title = 'Kong — Kong × The Jungle'
-  }, [])
+const CLUB_JSON_LD = toJsonLdGraph(buildNightClubJsonLd())
 
+function ClubPage() {
   return (
     <PageShell theme="club">
+      <PageMeta route="/club" jsonLd={CLUB_JSON_LD} />
       <Hero theme="club" />
       <InfoMarquee items={CLUB_MARQUEE_ITEMS} />
 

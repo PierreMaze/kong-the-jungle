@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
 import { PageShell } from '@/layout/PageShell'
+import { PageMeta } from '@/features/seo/components/PageMeta'
+import { buildRestaurantJsonLd, toJsonLdGraph } from '@/features/seo/lib/structuredData'
 import { Footer } from '@/layout/Footer'
 import { Hero } from '@/features/theme/components/Hero'
 import { OfferSection } from '@/features/menu/components/OfferSection'
@@ -14,13 +15,12 @@ import { RESTAURANT_MARQUEE_ITEMS } from '@/constants/marquee.data'
 import { CtaVideoBanner } from '@/features/theme/components/CtaVideoBanner'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
 
-function RestaurantPage() {
-  useEffect(() => {
-    document.title = 'La Restauration — Kong × The Jungle'
-  }, [])
+const RESTAURANT_JSON_LD = toJsonLdGraph(buildRestaurantJsonLd())
 
+function RestaurantPage() {
   return (
     <PageShell theme="restaurant">
+      <PageMeta route="/restauration" jsonLd={RESTAURANT_JSON_LD} />
       <Hero theme="restaurant" />
       <InfoMarquee items={RESTAURANT_MARQUEE_ITEMS} />
 

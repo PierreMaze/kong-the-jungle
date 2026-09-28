@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
 import { PageShell } from '@/layout/PageShell'
+import { PageMeta } from '@/features/seo/components/PageMeta'
 import { Footer } from '@/layout/Footer'
 import { LegalPage, LegalSection } from '@/features/legal/components/LegalPage'
 import { VENUE_ADDRESS } from '@/features/contact/constants/contact.constants'
@@ -15,12 +15,9 @@ import {
 } from '@/features/legal/constants/legal.constants'
 
 function MentionsLegalesPage() {
-  useEffect(() => {
-    document.title = 'Mentions légales — Kong × The Jungle'
-  }, [])
-
   return (
     <PageShell>
+      <PageMeta route="/mentions-legales" />
       <LegalPage
         title="Mentions légales"
         updatedAt="21 août 2026"

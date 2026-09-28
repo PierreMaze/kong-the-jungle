@@ -1,5 +1,12 @@
-import { useEffect } from 'react'
 import { PageShell } from '@/layout/PageShell'
+import { PageMeta } from '@/features/seo/components/PageMeta'
+import {
+  buildFaqPageJsonLd,
+  buildNightClubJsonLd,
+  buildRestaurantJsonLd,
+  buildWebSiteJsonLd,
+  toJsonLdGraph,
+} from '@/features/seo/lib/structuredData'
 import { Footer } from '@/layout/Footer'
 import { LandingHero } from '@/features/landing/components/LandingHero'
 import { TeaserCard } from '@/features/landing/components/TeaserCard'
@@ -7,14 +14,20 @@ import { RESTAURANT_TEASER, CLUB_TEASER } from '@/features/landing/constants/tea
 import { OpeningHoursSection } from '@/features/landing/components/OpeningHoursSection'
 import { AboutSection } from '@/features/landing/components/AboutSection'
 import { FaqSection } from '@/features/landing/components/FaqSection'
+import { FAQ_ITEMS } from '@/features/landing/constants/faq.data'
+
+/** L'accueil présente tout le lieu : site, restaurant, club et FAQ affichée plus bas. */
+const HOME_JSON_LD = toJsonLdGraph(
+  buildWebSiteJsonLd(),
+  buildRestaurantJsonLd(),
+  buildNightClubJsonLd(),
+  buildFaqPageJsonLd(FAQ_ITEMS)
+)
 
 function HomePage() {
-  useEffect(() => {
-    document.title = 'Kong × The Jungle'
-  }, [])
-
   return (
     <PageShell>
+      <PageMeta route="/" jsonLd={HOME_JSON_LD} />
       <LandingHero />
       <OpeningHoursSection index={1} />
 

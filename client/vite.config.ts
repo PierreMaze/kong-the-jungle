@@ -13,7 +13,7 @@ export default defineConfig({
     tailwindcss(),
     isPrerender &&
       prerender({
-        routes: ['/', '/restauration', '/club'],
+        routes: ['/', '/restauration', '/club', '/mentions-legales', '/confidentialite'],
         renderer: '@prerenderer/renderer-puppeteer',
         rendererOptions: {
           renderAfterDocumentEvent: 'prerender-ready',

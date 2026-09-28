@@ -1,16 +1,13 @@
-import { useEffect } from 'react'
 import { PageShell } from '@/layout/PageShell'
+import { PageMeta } from '@/features/seo/components/PageMeta'
 import { Footer } from '@/layout/Footer'
 import { LegalPage, LegalSection } from '@/features/legal/components/LegalPage'
 import { COMPANY_NAME_PLACEHOLDER, PRIVACY_CONTACT_EMAIL_PLACEHOLDER } from '@/features/legal/constants/legal.constants'
 
 function ConfidentialitePage() {
-  useEffect(() => {
-    document.title = 'Politique de confidentialité — Kong × The Jungle'
-  }, [])
-
   return (
     <PageShell>
+      <PageMeta route="/confidentialite" />
       <LegalPage
         title="Politique de confidentialité"
         updatedAt="21 août 2026"

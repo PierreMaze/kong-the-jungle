@@ -18,7 +18,7 @@ Depuis la racine :
 
 Depuis `client/` :
 - `vitest run <fichier>` — exécuter un seul fichier de test (ex: `vitest run src/features/theme/__tests__/Hero.test.tsx`)
-- `npm run build` fait `tsc -b && cross-env PRERENDER=true VITE_PRERENDER=true vite build` — le build normal génère un prérendu Puppeteer des routes `/`, `/restaurant`, `/club`. `build:no-prerender` saute cette étape.
+- `npm run build` fait `tsc -b && cross-env PRERENDER=true VITE_PRERENDER=true vite build` — le build normal génère un prérendu Puppeteer des routes `/`, `/restauration`, `/club`, `/mentions-legales`, `/confidentialite`. `build:no-prerender` saute cette étape.
 
 `pnpm lint` (client) est un simple `tsc --noEmit` — pas d'ESLint dédié côté client au-delà de la config racine.
 
@@ -43,7 +43,7 @@ Plusieurs composants (notamment `features/theme/components/Hero.tsx`) acceptent 
 
 ### Prérendu (SEO/SSG statique)
 
-Le build de production utilise `@prerenderer/rollup-plugin` avec `@prerenderer/renderer-puppeteer` pour générer un HTML statique des routes `/`, `/restaurant`, `/club` (déclenché uniquement quand `PRERENDER=true`, via le script `build`). Le renderer attend l'événement `prerender-ready` sur le document — si une page ajoute un fetch ou une animation d'entrée bloquante, penser à émettre cet événement une fois le contenu prêt, sinon le prérendu peut se figer sur un état incomplet.
+Le build de production utilise `@prerenderer/rollup-plugin` avec `@prerenderer/renderer-puppeteer` pour générer un HTML statique des routes `/`, `/restauration`, `/club`, `/mentions-legales`, `/confidentialite` (déclenché uniquement quand `PRERENDER=true`, via le script `build`). Le renderer attend l'événement `prerender-ready` sur le document — si une page ajoute un fetch ou une animation d'entrée bloquante, penser à émettre cet événement une fois le contenu prêt, sinon le prérendu peut se figer sur un état incomplet.
 
 ### Style
 

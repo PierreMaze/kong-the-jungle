@@ -1,0 +1,7 @@
+# Tous les robots sont autorisés, y compris ceux des moteurs de recherche IA
+# (OAI-SearchBot / GPTBot, PerplexityBot, ClaudeBot, Google-Extended…) :
+# c'est ce qui permet au lieu d'apparaître dans les réponses des assistants.
+User-agent: *
+Allow: /
+
+Sitemap: https://kongxthejungle.fr/sitemap.xml

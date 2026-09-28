@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- À tenir à jour à chaque ajout de route dans App.tsx (et dans les routes du prérendu, vite.config.ts). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kongxthejungle.fr/</loc></url>
+  <url><loc>https://kongxthejungle.fr/restauration</loc></url>
+  <url><loc>https://kongxthejungle.fr/club</loc></url>
+  <url><loc>https://kongxthejungle.fr/mentions-legales</loc></url>
+  <url><loc>https://kongxthejungle.fr/confidentialite</loc></url>
+</urlset>
