@@ -11,16 +11,6 @@ export interface ClubEvent {
 
 export const CLUB_EVENTS: ClubEvent[] = [
   {
-    id: 'jeudi',
-    dayLabel: 'Jeudi',
-    title: 'Jungle Session',
-    description: 'DJs résidents, ambiance électro chic pour lancer le week-end en douceur.',
-    tags: ['Dès minuit', 'DJs résidents'],
-    priceLabel: 'Entrée libre',
-    imageSrc: '/img/canape-suspendu-1.jpeg',
-    imageAlt: 'Canapé suspendu Kong The Jungle devant un mur de fleurs et néon rose',
-  },
-  {
     id: 'vendredi-samedi',
     dayLabel: 'Vendredi · Samedi',
     title: 'Les Grandes Soirées',
