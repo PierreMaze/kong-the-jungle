@@ -1,5 +1,7 @@
+import { SITE_BRAND } from '@/constants/siteBrand'
+
 /** Raison sociale de l'établissement — placeholder en attendant l'immatriculation définitive. */
-export const COMPANY_NAME_PLACEHOLDER = 'Kong × The Jungle SAS (dénomination à confirmer)'
+export const COMPANY_NAME_PLACEHOLDER = `${SITE_BRAND.name} (dénomination sociale à confirmer)`
 
 /** Forme juridique — placeholder en attendant le statut définitif de la structure. */
 export const COMPANY_LEGAL_FORM_PLACEHOLDER = 'SAS (à confirmer)'

@@ -1,6 +1,7 @@
 import { THEME_HERO_CONTENT, THEME_HERO_IMAGE, type Theme } from '../constants/theme.constants'
 import { OPENING_HOURS, VENUE_ADDRESS } from '@/features/contact/constants/contact.constants'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 interface HeroProps {
   theme: Theme
@@ -20,7 +21,7 @@ export function Hero({ theme }: HeroProps) {
           L'assombrissement passe entièrement par les calques dédiés ci-dessous, pas par l'opacité de l'image. */}
       <img
         key={imageSrc}
-        src={imageSrc}
+        src={publicAssetUrl(imageSrc)}
         alt=""
         aria-hidden="true"
         fetchPriority="high"
@@ -48,16 +49,12 @@ export function Hero({ theme }: HeroProps) {
         <p className="text-xs font-bold tracking-[0.3em] text-white uppercase sm:text-lg lg:text-xl 2xl:text-2xl">
           {content.eyebrow}
         </p>
-        <h1 className="hero-title font-display max-w-[22ch] text-[min(4.5rem,16vw)] leading-[0.95] text-balance uppercase sm:text-[min(4.5rem,8.5vw)] sm:whitespace-nowrap md:text-[min(6rem,8.5vw)] lg:text-[min(6.5rem,8.5vw)] xl:text-[min(8.5rem,8.5vw)] 2xl:text-[min(13rem,8vw)]">
-          {/* En mobile, le mot est coupé en deux lignes via un saut de ligne dédié, tout en restant
-              un seul mot dans le flux texte — un lecteur d'écran lit « Restauration », pas deux fragments. */}
-          <span className="sm:hidden">
-            {content.titleMobile.split('\n').map((line, i) => (
-              <span key={line} className={i > 0 ? 'block' : undefined}>
-                {line}
-              </span>
-            ))}
-          </span>
+        <h1
+          className={`hero-title font-display max-w-[22ch] text-[min(4.5rem,16vw)] leading-[0.95] text-balance uppercase sm:text-[min(4.5rem,8.5vw)] sm:whitespace-nowrap md:text-[min(6rem,8.5vw)] lg:text-[min(6.5rem,8.5vw)] xl:text-[min(8.5rem,8.5vw)] 2xl:text-[min(13rem,8vw)] ${
+            isRestaurant ? 'hero-title-single-line-mobile' : ''
+          }`}
+        >
+          <span className="sm:hidden">{content.titleMobile}</span>
           <span className="hidden sm:inline 2xl:hidden">{content.title}</span>
           <span className="hidden 2xl:inline">{content.titleFull}</span>
         </h1>

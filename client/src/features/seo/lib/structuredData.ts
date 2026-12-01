@@ -89,7 +89,7 @@ export function buildNightClubJsonLd(): JsonLd {
     name: `Kong — ${SITE_NAME}`,
     alternateName: ['Kong', 'Kong club', ...SITE_ALTERNATE_NAMES],
     description:
-      'Kong, le club de Kong × The Jungle au Haillan, près de Bordeaux : soirées le vendredi et le samedi de minuit à 5h, carrés VIP sur réservation.',
+      `Kong, le club de ${SITE_NAME} au Haillan, près de Bordeaux : soirées le vendredi et le samedi de minuit à 5h, carrés VIP sur réservation.`,
     url: absoluteUrl('/club'),
     openingHoursSpecification: toOpeningHours(CLUB_OPENING_SLOTS),
     ...VENUE_BASE,

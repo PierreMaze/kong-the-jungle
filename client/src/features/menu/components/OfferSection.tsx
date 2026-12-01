@@ -3,6 +3,7 @@ import { OfferMenu } from './OfferMenu'
 import { OFFERS, type OfferId } from '../constants/offer.data'
 import { HoursLabel } from '@/features/contact/components/HoursLabel'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 interface OfferSectionProps {
   offer: OfferId
@@ -62,7 +63,7 @@ function OfferSectionBase({ offer, index }: OfferSectionProps) {
           </div>
 
           <img
-            src={content.imageSrc}
+            src={publicAssetUrl(content.imageSrc)}
             alt={content.imageAlt}
             loading="lazy"
             decoding="async"

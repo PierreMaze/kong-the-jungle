@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kongxthejungle.fr/sitemap.xml
+Sitemap: https://pierremaze.github.io/kong-the-jungle/sitemap.xml

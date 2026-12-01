@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { FiInstagram } from 'react-icons/fi'
 import { INSTAGRAM_URL } from '@/features/contact/constants/contact.constants'
+import { SITE_BRAND } from '@/constants/siteBrand'
 
 export function Footer() {
   return (
@@ -8,14 +9,14 @@ export function Footer() {
       className="page-gutter w-full border-t border-white/10 py-10 text-center"
       style={{ backgroundColor: 'var(--theme-ground)' }}
     >
-      <p className="font-display text-xs tracking-[0.3em] text-zinc-400 uppercase sm:text-sm">Kong × The Jungle</p>
+      <p className="font-display text-xs tracking-[0.3em] text-zinc-400 uppercase sm:text-sm">{SITE_BRAND.name}</p>
       <p className="mt-2 text-xs text-zinc-600 sm:text-sm">Danser · Vibrer · Briller</p>
 
       <a
         href={INSTAGRAM_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Suivre Kong × The Jungle sur Instagram"
+        aria-label={`Suivre ${SITE_BRAND.name} sur Instagram`}
         title="Instagram"
         className="mt-5 inline-flex items-center justify-center text-zinc-400 transition-colors hover:text-zinc-200"
       >

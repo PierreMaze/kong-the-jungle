@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { Link } from 'react-router'
 import type { TeaserContent } from '../constants/teasers.data'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 function TeaserCardBase({
   theme,
@@ -18,7 +19,7 @@ function TeaserCardBase({
 
   return (
     <div className="group relative flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-sm sm:min-h-[26rem] lg:min-h-[30rem]">
-      <img src={imageSrc} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={publicAssetUrl(imageSrc)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
       {/* Même double dégradé que les cartes de la page restaurant : le calque de base reste
           opaque, le second se révèle au survol — les faire varier en sens inverse provoque un flash. */}
       <div

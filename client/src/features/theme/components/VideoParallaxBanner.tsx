@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 interface VideoParallaxBannerProps {
   videoSrc: string
@@ -113,7 +114,7 @@ function VideoParallaxBannerBase({ videoSrc, tagline }: VideoParallaxBannerProps
           aria-hidden="true"
           className="h-full w-full object-cover"
         >
-          {shouldLoad && <source src={videoSrc} type="video/mp4" />}
+          {shouldLoad && <source src={publicAssetUrl(videoSrc)} type="video/mp4" />}
         </video>
         <div className="absolute inset-0 bg-black/55" />
       </div>

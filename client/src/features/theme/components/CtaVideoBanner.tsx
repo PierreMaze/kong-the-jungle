@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState, type ReactNode } from 'react'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 interface CtaVideoBannerProps {
   videoSrc: string
@@ -114,7 +115,7 @@ function CtaVideoBannerBase({ videoSrc, eyebrow, title, ctaLabel, ctaHref, child
           aria-hidden="true"
           className="h-full w-full object-cover"
         >
-          {shouldLoad && <source src={videoSrc} type="video/mp4" />}
+          {shouldLoad && <source src={publicAssetUrl(videoSrc)} type="video/mp4" />}
         </video>
         <div className="absolute inset-0 bg-black/60" />
       </div>

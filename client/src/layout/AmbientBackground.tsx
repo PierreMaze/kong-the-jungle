@@ -1,4 +1,5 @@
 import { THEME_HERO_IMAGE, type Theme } from '@/features/theme/constants/theme.constants'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 interface AmbientBackgroundProps {
   theme: Theme
@@ -10,7 +11,7 @@ export function AmbientBackground({ theme }: AmbientBackgroundProps) {
 
   return (
     <div className="fixed-layer -z-20" aria-hidden="true">
-      <img key={imageSrc} src={imageSrc} alt="" className="h-full w-full object-cover" />
+      <img key={imageSrc} src={publicAssetUrl(imageSrc)} alt="" className="h-full w-full object-cover" />
       <div
         className="absolute inset-0"
         style={{ backgroundColor: 'color-mix(in srgb, var(--theme-ground) 65%, transparent)' }}

@@ -2,6 +2,7 @@ import { memo } from 'react'
 import { EXPERIENCE_HIGHLIGHT_CONTENT } from '../constants/experience-highlight.data'
 import type { GalleryPhoto } from '@/features/galerie/constants/gallery.data'
 import type { Theme } from '@/features/theme/constants/theme.constants'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 interface ExperienceHighlightProps {
   theme: Theme
@@ -50,7 +51,7 @@ function ExperienceHighlightBase({ theme, photos, index }: ExperienceHighlightPr
             {mosaicPhotos.map((photo, photoIndex) => (
               <img
                 key={`${photo.src}-${photoIndex}`}
-                src={photo.src}
+                src={publicAssetUrl(photo.src)}
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}

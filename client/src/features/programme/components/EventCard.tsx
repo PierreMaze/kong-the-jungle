@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import type { ClubEvent } from '../constants/events.data'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 interface EventCardProps extends ClubEvent {
   imageOnRight?: boolean
@@ -22,7 +23,7 @@ function EventCardBase({
       } sm:items-center`}
     >
       <img
-        src={imageSrc}
+        src={publicAssetUrl(imageSrc)}
         alt={imageAlt}
         loading="lazy"
         decoding="async"

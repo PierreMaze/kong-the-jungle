@@ -1,5 +1,7 @@
 import { DEFAULT_OG_IMAGE, PAGE_SEO, SITE_NAME, type SeoRoute } from '../constants/seo.constants'
 import { absoluteUrl, type JsonLd } from '../lib/structuredData'
+import { SITE_BRAND } from '@/constants/siteBrand'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 interface PageMetaProps {
   route: SeoRoute
@@ -15,10 +17,12 @@ export function PageMeta({ route, jsonLd }: PageMetaProps) {
   const { title, description } = PAGE_SEO[route]
   const url = absoluteUrl(route)
   const image = absoluteUrl(DEFAULT_OG_IMAGE)
+  const favicon = publicAssetUrl(SITE_BRAND.logoSrc ?? '/favicon-before.svg')
 
   return (
     <>
       <title>{title}</title>
+      <link rel="icon" href={favicon} />
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
 

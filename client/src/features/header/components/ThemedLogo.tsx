@@ -4,6 +4,8 @@ import {
   LOGO_VARIANT_GRADIENT,
   useLogoVariantStore,
 } from '../store/logoVariantStore'
+import { SITE_BRAND } from '@/constants/siteBrand'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 interface ThemedLogoProps {
   className?: string
@@ -11,9 +13,12 @@ interface ThemedLogoProps {
 
 export function ThemedLogo({ className }: ThemedLogoProps) {
   const variant = useLogoVariantStore((state) => state.variant)
-  const logoSrc = LOGO_VARIANT_SRC[variant]
+  const logoPath = SITE_BRAND.logoSrc && (variant === 'gold' ? SITE_BRAND.logoSrc : LOGO_VARIANT_SRC[variant])
+  const logoSrc = logoPath ? publicAssetUrl(logoPath) : null
   const tint = LOGO_VARIANT_TINT[variant]
   const gradient = LOGO_VARIANT_GRADIENT[variant]
+
+  if (!logoSrc) return null
 
   if (tint || gradient) {
     return (

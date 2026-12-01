@@ -17,7 +17,7 @@ export interface ThemeHeroContent {
   title: string
   /** Titre complet, réservé aux très grands écrans (2xl / Desktop 2K) où la place ne manque pas. */
   titleFull: string
-  /** Titre affiché en mobile. Un `\n` force une césure en deux lignes sur les écrans étroits. */
+  /** Titre affiché en mobile. */
   titleMobile: string
   subtitle: string
   ctaLabel: string
@@ -28,7 +28,7 @@ export const THEME_HERO_CONTENT: Record<Theme, ThemeHeroContent> = {
     eyebrow: 'The Jungle — avant minuit',
     title: 'Restauration',
     titleFull: 'Restauration',
-    titleMobile: 'Restau\nration',
+    titleMobile: 'Restauration',
     subtitle:
       'Sous le mur végétal, la jungle se met à table dès le déjeuner. Tapas au comptoir, cuisine traditionnelle en salle et planches à partager jusque tard — deux concepts, un seul décor.',
     ctaLabel: 'Réserver',

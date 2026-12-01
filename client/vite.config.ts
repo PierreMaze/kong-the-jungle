@@ -6,14 +6,29 @@ import { resolve } from 'path'
 import { defineConfig } from 'vite'
 
 const isPrerender = process.env.PRERENDER === 'true'
+const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1]
+const base = process.env.GITHUB_PAGES === 'true' && repositoryName ? `/${repositoryName}/` : '/'
+const prerenderRoutes = ['/', '/restauration', '/club', '/mentions-legales', '/confidentialite']
 
 export default defineConfig({
+  base,
   plugins: [
     react(),
     tailwindcss(),
     isPrerender &&
       prerender({
-        routes: ['/', '/restauration', '/club', '/mentions-legales', '/confidentialite'],
+        routes: prerenderRoutes,
+        postProcess(renderedRoute) {
+          if (base === '/') return
+          for (const route of prerenderRoutes) {
+            const routeSuffix = route === '/' ? '' : route.slice(1)
+            renderedRoute.html = renderedRoute.html.replaceAll(`href="${route}"`, `href="${base}${routeSuffix}"`)
+          }
+        },
+        urlModifier(url) {
+          const basePrefix = base.slice(1)
+          return basePrefix && url.startsWith(basePrefix) ? url.slice(basePrefix.length) : url
+        },
         renderer: '@prerenderer/renderer-puppeteer',
         rendererOptions: {
           renderAfterDocumentEvent: 'prerender-ready',

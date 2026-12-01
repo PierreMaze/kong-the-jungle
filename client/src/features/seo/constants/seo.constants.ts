@@ -1,17 +1,19 @@
+import { SITE_BRAND } from '@/constants/siteBrand'
+
 /** Domaine de production — sert aux URLs absolues (canonical, Open Graph, JSON-LD). */
-export const SITE_URL = 'https://kongxthejungle.fr'
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://kongxthejungle.fr').replace(/\/$/, '')
 
 /** Graphie officielle du nom, identique à celle affichée sur le site (header, footer, à propos). */
-export const SITE_NAME = 'Kong × The Jungle'
+export const SITE_NAME = SITE_BRAND.name
 
 /** Variantes que les gens tapent réellement (le « × » n'existe pas sur un clavier). */
-export const SITE_ALTERNATE_NAMES = ['Kong x The Jungle', 'Kong The Jungle', 'KONG X THE JUNGLE']
+export const SITE_ALTERNATE_NAMES = SITE_BRAND.alternateNames
 
 /**
  * Image de partage (WhatsApp, Instagram, Facebook…) et image du lieu dans le JSON-LD.
  * TODO : remplacer par une vraie photo du lieu au format 1200×630 dès qu'elle est disponible.
  */
-export const DEFAULT_OG_IMAGE = '/img/logo-kong.jpeg'
+export const DEFAULT_OG_IMAGE = SITE_BRAND.socialImage
 
 export type SeoRoute = '/' | '/restauration' | '/club' | '/mentions-legales' | '/confidentialite'
 
@@ -24,27 +26,27 @@ export interface PageSeo {
 
 export const PAGE_SEO: Record<SeoRoute, PageSeo> = {
   '/': {
-    title: 'Kong × The Jungle — Restaurant & club au Haillan, Bordeaux',
+    title: `${SITE_NAME} — Restaurant & club au Haillan, Bordeaux`,
     description:
-      'Restaurant, bar à tapas et club au Haillan, aux portes de Bordeaux. Cuisine traditionnelle, tapas en soirée et nuits au Kong le week-end.',
+      `Restaurant, bar à tapas et club au Haillan, aux portes de Bordeaux. Cuisine traditionnelle, tapas en soirée et nuits au Kong le week-end chez ${SITE_NAME}.`,
   },
   '/restauration': {
-    title: 'Restaurant & bar à tapas au Haillan — Kong × The Jungle',
+    title: `Restaurant & bar à tapas au Haillan — ${SITE_NAME}`,
     description:
       'La Bodega, bar à tapas du mardi au jeudi soir, et Le Restaurant, cuisine traditionnelle le midi en semaine et le week-end soir. Au Haillan, près de Bordeaux.',
   },
   '/club': {
     title: 'Kong, le club — Soirées & carrés VIP au Haillan, Bordeaux',
     description:
-      'Kong, le club de Kong × The Jungle au Haillan : soirées le vendredi et le samedi de minuit à 5h, cocktails et carrés VIP sur réservation, près de Bordeaux.',
+      `Kong, le club de ${SITE_NAME} au Haillan : soirées le vendredi et le samedi de minuit à 5h, cocktails et carrés VIP sur réservation, près de Bordeaux.`,
   },
   '/mentions-legales': {
-    title: 'Mentions légales — Kong × The Jungle',
-    description: 'Mentions légales du site Kong × The Jungle : éditeur, directeur de la publication et hébergement.',
+    title: `Mentions légales — ${SITE_NAME}`,
+    description: `Mentions légales du site ${SITE_NAME} : éditeur, directeur de la publication et hébergement.`,
   },
   '/confidentialite': {
-    title: 'Politique de confidentialité — Kong × The Jungle',
-    description: 'Comment Kong × The Jungle collecte, utilise et protège vos données personnelles.',
+    title: `Politique de confidentialité — ${SITE_NAME}`,
+    description: `Comment ${SITE_NAME} collecte, utilise et protège vos données personnelles.`,
   },
 }
 

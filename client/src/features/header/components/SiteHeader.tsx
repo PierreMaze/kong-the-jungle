@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router'
 import { FiEyeOff, FiInstagram, FiMenu, FiSettings, FiX } from 'react-icons/fi'
 import { ReservationSheet } from './ReservationSheet'
 import { ThemedLogo } from './ThemedLogo'
+import { SITE_BRAND } from '@/constants/siteBrand'
 import { INSTAGRAM_URL } from '@/features/contact/constants/contact.constants'
 import {
   LOGO_VARIANT_LABEL,
@@ -121,9 +122,9 @@ export function SiteHeader() {
         />
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-6">
           <Link to="/" className="flex items-center gap-2 md:gap-3">
-            <ThemedLogo className="h-9 w-9 object-contain sm:h-10 sm:w-10 md:h-16 md:w-16" />
+            {SITE_BRAND.logoSrc && <ThemedLogo className="h-9 w-9 object-contain sm:h-10 sm:w-10 md:h-16 md:w-16" />}
             <span className="font-display font-display-black text-lg whitespace-nowrap text-zinc-100 uppercase sm:text-xl md:text-2xl">
-              Kong × The Jungle
+              {SITE_BRAND.name}
             </span>
           </Link>
 
@@ -149,7 +150,7 @@ export function SiteHeader() {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Suivre Kong × The Jungle sur Instagram"
+              aria-label={`Suivre ${SITE_BRAND.name} sur Instagram`}
               title="Instagram"
               className="flex h-11 w-11 shrink-0 items-center justify-center text-zinc-300 transition-colors hover:text-zinc-100"
             >
@@ -164,20 +165,22 @@ export function SiteHeader() {
             </button>
             {devToolsVisible && (
               <>
-                <button
-                  onClick={toggleLogoVariant}
-                  aria-label={`Basculer le logo en version ${LOGO_VARIANT_LABEL[nextLogoVariant]}`}
-                  title="Changer la couleur du logo"
-                  className="ml-1 flex items-center justify-center p-2 text-zinc-300 transition-colors hover:text-zinc-100"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`block h-4 w-4 rounded-full border border-white/30 ${LOGO_VARIANT_GRADIENT[logoVariant] ? 'animate-logo-wave' : ''}`}
-                    style={{
-                      background: LOGO_VARIANT_GRADIENT[logoVariant] ?? LOGO_VARIANT_SWATCH[logoVariant],
-                    }}
-                  />
-                </button>
+                {SITE_BRAND.logoSrc && (
+                  <button
+                    onClick={toggleLogoVariant}
+                    aria-label={`Basculer le logo en version ${LOGO_VARIANT_LABEL[nextLogoVariant]}`}
+                    title="Changer la couleur du logo"
+                    className="ml-1 flex items-center justify-center p-2 text-zinc-300 transition-colors hover:text-zinc-100"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-4 w-4 rounded-full border border-white/30 ${LOGO_VARIANT_GRADIENT[logoVariant] ? 'animate-logo-wave' : ''}`}
+                      style={{
+                        background: LOGO_VARIANT_GRADIENT[logoVariant] ?? LOGO_VARIANT_SWATCH[logoVariant],
+                      }}
+                    />
+                  </button>
+                )}
                 {location.pathname !== '/club' && (
                   <button
                     onClick={toggleAccentVariant}
@@ -216,8 +219,10 @@ export function SiteHeader() {
           <div className="fixed-layer top-16 bottom-auto z-[56] max-h-[calc(100dvh-var(--site-header-h))] overflow-y-auto border-b border-white/10 bg-zinc-950 px-6 py-4 md:top-20 lg:hidden">
             <div className="flex items-center justify-between">
               <Link to="/" className="flex items-center gap-2" onClick={() => setMobileOpen(false)}>
-                <ThemedLogo className="h-9 w-9 object-contain" />
-                <span className="font-display font-display-black text-lg text-zinc-100 uppercase">Kong</span>
+                {SITE_BRAND.logoSrc && <ThemedLogo className="h-9 w-9 object-contain" />}
+                <span className="font-display font-display-black text-sm text-zinc-100 uppercase sm:text-base">
+                  {SITE_BRAND.name}
+                </span>
               </Link>
               <button
                 onClick={() => setMobileOpen(false)}
@@ -251,7 +256,7 @@ export function SiteHeader() {
                 {devToolsVisible ? <FiEyeOff size={16} /> : <FiSettings size={16} />}
                 {devToolsVisible ? 'Masquer les outils de démo' : 'Afficher les outils de démo'}
               </button>
-              {devToolsVisible && (
+              {devToolsVisible && SITE_BRAND.logoSrc && (
                 <button
                   onClick={toggleLogoVariant}
                   className="mt-2 flex items-center justify-center gap-2 rounded-md border border-zinc-700 px-4 py-3 text-center text-sm font-medium tracking-wide text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100"
@@ -283,7 +288,7 @@ export function SiteHeader() {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Suivre Kong × The Jungle sur Instagram"
+                aria-label={`Suivre ${SITE_BRAND.name} sur Instagram`}
                 className="mt-2 flex items-center justify-center gap-2 px-4 py-3 text-center text-sm font-medium tracking-wide text-zinc-300 transition-colors hover:text-zinc-100"
               >
                 <FiInstagram size={20} />

@@ -3,6 +3,7 @@ import type { IconType } from 'react-icons'
 import { MdNightlight, MdWbSunny, MdWatchLater } from 'react-icons/md'
 import { RESTAURANT_SERVICES, type ServiceSlot, type SlotIcon } from '@/features/contact/constants/contact.constants'
 import { DayRange } from '@/features/contact/components/DayRange'
+import { publicAssetUrl } from '@/lib/publicAssetUrl'
 
 const SLOT_ICONS: Record<SlotIcon, IconType> = {
   evening: MdWatchLater,
@@ -62,7 +63,7 @@ function ServiceDoorsBase() {
           className="group relative flex min-h-[22rem] flex-col justify-end gap-2 overflow-hidden rounded-sm p-6 sm:min-h-[26rem] sm:p-8 lg:min-h-[30rem] xl:p-12"
         >
           <img
-            src={door.imageSrc}
+            src={publicAssetUrl(door.imageSrc)}
             alt={door.imageAlt}
             loading="lazy"
             decoding="async"
