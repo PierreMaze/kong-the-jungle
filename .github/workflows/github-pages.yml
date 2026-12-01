@@ -36,6 +36,8 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Install Chrome for prerendering
+        run: pnpm --filter client exec puppeteer browsers install chrome
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Build the client
