@@ -1,7 +1,10 @@
-import { SITE_BRAND } from '@/constants/siteBrand'
+import { IS_BEFORE_BORDELAIS, SITE_BRAND } from '@/constants/siteBrand'
 
 /** Domaine de production — sert aux URLs absolues (canonical, Open Graph, JSON-LD). */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://kongxthejungle.fr').replace(/\/$/, '')
+const currentSiteUrl = typeof window === 'undefined' ? '' : `${window.location.origin}${import.meta.env.BASE_URL}`
+export const SITE_URL = (
+  import.meta.env.VITE_SITE_URL || (IS_BEFORE_BORDELAIS ? currentSiteUrl : 'https://kongxthejungle.fr')
+).replace(/\/$/, '')
 
 /** Graphie officielle du nom, identique à celle affichée sur le site (header, footer, à propos). */
 export const SITE_NAME = SITE_BRAND.name
@@ -27,8 +30,9 @@ export interface PageSeo {
 export const PAGE_SEO: Record<SeoRoute, PageSeo> = {
   '/': {
     title: `${SITE_NAME} — Restaurant & club au Haillan, Bordeaux`,
-    description:
-      `Restaurant, bar à tapas et club au Haillan, aux portes de Bordeaux. Cuisine traditionnelle, tapas en soirée et nuits au Kong le week-end chez ${SITE_NAME}.`,
+    description: IS_BEFORE_BORDELAIS
+      ? `Restaurant, bar à tapas et club au Haillan, aux portes de Bordeaux. Cuisine traditionnelle, tapas en soirée et nuits en club le week-end chez ${SITE_NAME}.`
+      : `Restaurant, bar à tapas et club au Haillan, aux portes de Bordeaux. Cuisine traditionnelle, tapas en soirée et nuits au Kong le week-end chez ${SITE_NAME}.`,
   },
   '/restauration': {
     title: `Restaurant & bar à tapas au Haillan — ${SITE_NAME}`,
@@ -36,9 +40,12 @@ export const PAGE_SEO: Record<SeoRoute, PageSeo> = {
       'La Bodega, bar à tapas du mardi au jeudi soir, et Le Restaurant, cuisine traditionnelle le midi en semaine et le week-end soir. Au Haillan, près de Bordeaux.',
   },
   '/club': {
-    title: 'Kong, le club — Soirées & carrés VIP au Haillan, Bordeaux',
-    description:
-      `Kong, le club de ${SITE_NAME} au Haillan : soirées le vendredi et le samedi de minuit à 5h, cocktails et carrés VIP sur réservation, près de Bordeaux.`,
+    title: IS_BEFORE_BORDELAIS
+      ? `Le Club — Soirées & carrés VIP au Haillan, Bordeaux`
+      : 'Kong, le club — Soirées & carrés VIP au Haillan, Bordeaux',
+    description: IS_BEFORE_BORDELAIS
+      ? `Le club de ${SITE_NAME} au Haillan : soirées le vendredi et le samedi de minuit à 5h, cocktails et carrés VIP sur réservation, près de Bordeaux.`
+      : `Kong, le club de ${SITE_NAME} au Haillan : soirées le vendredi et le samedi de minuit à 5h, cocktails et carrés VIP sur réservation, près de Bordeaux.`,
   },
   '/mentions-legales': {
     title: `Mentions légales — ${SITE_NAME}`,

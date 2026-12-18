@@ -23,7 +23,7 @@ export const RESTAURANT_GALLERY_PHOTOS: GalleryPhoto[] = [
 export const CLUB_GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     src: '/img/canape-suspendu-1.jpeg',
-    alt: 'Canapé suspendu Kong The Jungle devant un mur de fleurs et néon rose',
+    alt: 'Canapé suspendu devant un mur de fleurs et néon rose',
     width: 543,
     height: 724,
   },

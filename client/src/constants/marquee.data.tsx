@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { OPENING_HOURS, RESTAURANT_SERVICES, VENUE_ADDRESS } from '@/features/contact/constants/contact.constants'
 import { DayRange } from '@/features/contact/components/DayRange'
+import { IS_BEFORE_BORDELAIS } from '@/constants/siteBrand'
 
 /**
  * La Bodega reste un item unique (un seul créneau). Le Restaurant est scindé en deux items
@@ -37,7 +38,7 @@ const SERVICE_ITEMS: ReactNode[] = [
 export const RESTAURANT_MARQUEE_ITEMS: ReactNode[] = [...SERVICE_ITEMS, VENUE_ADDRESS]
 
 export const CLUB_MARQUEE_ITEMS: ReactNode[] = [
-  'Kong - Le Club',
+  IS_BEFORE_BORDELAIS ? 'Le Club' : 'Kong - Le Club',
   VENUE_ADDRESS,
   <DayRange key="club-hours" value={OPENING_HOURS.club.hours} />,
   'Carrés VIP',

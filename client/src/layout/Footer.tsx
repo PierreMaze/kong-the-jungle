@@ -12,16 +12,18 @@ export function Footer() {
       <p className="font-display text-xs tracking-[0.3em] text-zinc-400 uppercase sm:text-sm">{SITE_BRAND.name}</p>
       <p className="mt-2 text-xs text-zinc-600 sm:text-sm">Danser · Vibrer · Briller</p>
 
-      <a
-        href={INSTAGRAM_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Suivre ${SITE_BRAND.name} sur Instagram`}
-        title="Instagram"
-        className="mt-5 inline-flex items-center justify-center text-zinc-400 transition-colors hover:text-zinc-200"
-      >
-        <FiInstagram size={22} />
-      </a>
+      {INSTAGRAM_URL && (
+        <a
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Suivre ${SITE_BRAND.name} sur Instagram`}
+          title="Instagram"
+          className="mt-5 inline-flex items-center justify-center text-zinc-400 transition-colors hover:text-zinc-200"
+        >
+          <FiInstagram size={22} />
+        </a>
+      )}
 
       <nav className="mt-6 flex justify-center gap-6 text-xs text-zinc-600 sm:text-sm">
         <Link to="/mentions-legales" className="hover:text-zinc-400">

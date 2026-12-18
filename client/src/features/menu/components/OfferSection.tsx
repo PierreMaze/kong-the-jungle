@@ -4,6 +4,7 @@ import { OFFERS, type OfferId } from '../constants/offer.data'
 import { HoursLabel } from '@/features/contact/components/HoursLabel'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
 import { publicAssetUrl } from '@/lib/publicAssetUrl'
+import { IS_BEFORE_BORDELAIS, SITE_BRAND } from '@/constants/siteBrand'
 
 interface OfferSectionProps {
   offer: OfferId
@@ -75,7 +76,7 @@ function OfferSectionBase({ offer, index }: OfferSectionProps) {
 
         <OfferMenu
           name={content.shortName}
-          brand="The Jungle"
+          brand={IS_BEFORE_BORDELAIS ? SITE_BRAND.name : 'The Jungle'}
           categories={content.menu}
           toggleLabel={`Voir toute la carte ${content.shortName}`}
         />

@@ -1,4 +1,5 @@
 import type { Theme } from '@/features/theme/constants/theme.constants'
+import { IS_BEFORE_BORDELAIS } from '@/constants/siteBrand'
 
 /** Adresse du lieu, sur une ligne — hero, marquees et mentions légales. */
 export const VENUE_ADDRESS = '11 Rue des Satellites, 33185 Le Haillan'
@@ -12,8 +13,9 @@ export const VENUE_MAPS_QUERY = '11+Rue+des+Satellites,+33185+Le+Haillan'
 /** Lien Google Maps vers le lieu — ouvre l'app ou le site, contrairement à l'URL d'embed ci-dessus. */
 export const VENUE_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${VENUE_MAPS_QUERY}`
 
-/** Placeholder en attendant le vrai compte Instagram du lieu — à remplacer avant mise en prod. */
-export const INSTAGRAM_URL = 'https://instagram.com/kongthejungle'
+/** Le compte du lieu peut être renseigné lors du déploiement. */
+export const INSTAGRAM_URL =
+  import.meta.env.VITE_INSTAGRAM_URL || (IS_BEFORE_BORDELAIS ? undefined : 'https://instagram.com/kongthejungle')
 
 export interface OpeningHours {
   label: string
@@ -29,7 +31,12 @@ export const OPENING_HOURS: Record<Theme, OpeningHours> = {
     days: 'Lundi au Vendredi',
     time: '12h – 14h',
   },
-  club: { label: 'Kong', hours: 'Vendredi et Samedi, 00h – 5h', days: 'Vendredi et Samedi', time: '00h – 5h' },
+  club: {
+    label: IS_BEFORE_BORDELAIS ? 'Le Club' : 'Kong',
+    hours: 'Vendredi et Samedi, 00h – 5h',
+    days: 'Vendredi et Samedi',
+    time: '00h – 5h',
+  },
 }
 
 /** Pictogramme associé au créneau, rendu à la place du libellé dans les cartes. */
@@ -80,7 +87,12 @@ export const RESTAURANT_SERVICES: {
         label: 'Lundi au Vendredi · 12h – 14h',
         hours: 'Lundi au Vendredi, 12h – 14h',
       },
-      { when: 'Dîner', icon: 'dinner', label: 'Vendredi au Samedi · 20h – 00h', hours: 'Vendredi au Samedi, 20h – 00h' },
+      {
+        when: 'Dîner',
+        icon: 'dinner',
+        label: 'Vendredi au Samedi · 20h – 00h',
+        hours: 'Vendredi au Samedi, 20h – 00h',
+      },
     ],
   },
 }

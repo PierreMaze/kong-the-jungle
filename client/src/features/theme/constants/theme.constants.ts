@@ -1,3 +1,5 @@
+import { IS_BEFORE_BORDELAIS } from '@/constants/siteBrand'
+
 export type Theme = 'restaurant' | 'club'
 
 interface ThemeHourRange {
@@ -25,21 +27,22 @@ export interface ThemeHeroContent {
 
 export const THEME_HERO_CONTENT: Record<Theme, ThemeHeroContent> = {
   restaurant: {
-    eyebrow: 'The Jungle — avant minuit',
+    eyebrow: IS_BEFORE_BORDELAIS ? 'Restauration — avant minuit' : 'The Jungle — avant minuit',
     title: 'Restauration',
     titleFull: 'Restauration',
     titleMobile: 'Restauration',
     subtitle:
-      'Sous le mur végétal, la jungle se met à table dès le déjeuner. Tapas au comptoir, cuisine traditionnelle en salle et planches à partager jusque tard — deux concepts, un seul décor.',
+      'Sous le mur végétal, la restauration commence dès le déjeuner. Tapas au comptoir, cuisine traditionnelle en salle et planches à partager jusque tard — deux concepts, un seul décor.',
     ctaLabel: 'Réserver',
   },
   club: {
-    eyebrow: 'Kong — après minuit',
+    eyebrow: IS_BEFORE_BORDELAIS ? 'Le Club — après minuit' : 'Kong — après minuit',
     title: 'Le Club',
     titleFull: 'Le Club',
     titleMobile: 'Le Club',
-    subtitle:
-      'Sous la canopée néon, les basses prennent le relais dès minuit. DJ résidents, carrés VIP et cocktails signature jusqu’au bout de la nuit — le Kong ne dort jamais.',
+    subtitle: IS_BEFORE_BORDELAIS
+      ? 'Sous la canopée néon, les basses prennent le relais dès minuit. DJ résidents, carrés VIP et cocktails signature jusqu’au bout de la nuit.'
+      : 'Sous la canopée néon, les basses prennent le relais dès minuit. DJ résidents, carrés VIP et cocktails signature jusqu’au bout de la nuit — le Kong ne dort jamais.',
     ctaLabel: 'Réserver un carré',
   },
 }

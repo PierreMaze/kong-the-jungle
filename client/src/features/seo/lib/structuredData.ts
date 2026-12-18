@@ -1,5 +1,6 @@
 import { INSTAGRAM_URL, VENUE_ADDRESS_LINES, VENUE_MAPS_URL } from '@/features/contact/constants/contact.constants'
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
+import { IS_BEFORE_BORDELAIS } from '@/constants/siteBrand'
 import type { FaqItem } from '@/features/landing/constants/faq.data'
 import {
   CLUB_OPENING_SLOTS,
@@ -43,7 +44,7 @@ const VENUE_BASE: JsonLd = {
   image: absoluteUrl(DEFAULT_OG_IMAGE),
   priceRange: PRICE_RANGE,
   // TODO : ajouter la fiche Google, TheFork, TripAdvisor… dès qu'elles existent.
-  sameAs: [INSTAGRAM_URL],
+  ...(INSTAGRAM_URL ? { sameAs: [INSTAGRAM_URL] } : {}),
 }
 
 const toOpeningHours = (slots: OpeningSlot[]) =>
@@ -86,10 +87,11 @@ export function buildNightClubJsonLd(): JsonLd {
   return {
     '@type': 'NightClub',
     '@id': CLUB_ID,
-    name: `Kong — ${SITE_NAME}`,
-    alternateName: ['Kong', 'Kong club', ...SITE_ALTERNATE_NAMES],
-    description:
-      `Kong, le club de ${SITE_NAME} au Haillan, près de Bordeaux : soirées le vendredi et le samedi de minuit à 5h, carrés VIP sur réservation.`,
+    name: `${IS_BEFORE_BORDELAIS ? 'Le Club' : 'Kong'} — ${SITE_NAME}`,
+    alternateName: [...(IS_BEFORE_BORDELAIS ? ['Le Club'] : ['Kong', 'Kong club']), ...SITE_ALTERNATE_NAMES],
+    description: IS_BEFORE_BORDELAIS
+      ? `Le club de ${SITE_NAME} au Haillan, près de Bordeaux : soirées le vendredi et le samedi de minuit à 5h, carrés VIP sur réservation.`
+      : `Kong, le club de ${SITE_NAME} au Haillan, près de Bordeaux : soirées le vendredi et le samedi de minuit à 5h, carrés VIP sur réservation.`,
     url: absoluteUrl('/club'),
     openingHoursSpecification: toOpeningHours(CLUB_OPENING_SLOTS),
     ...VENUE_BASE,

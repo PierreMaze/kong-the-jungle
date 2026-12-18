@@ -27,7 +27,7 @@ function ClubPage() {
 
       <ProgramSection index={1} />
 
-      <VideoParallaxBanner videoSrc="/img/hero-club-bg.mp4" tagline="La jungle s'anime dès la nuit tombée." />
+      <VideoParallaxBanner videoSrc="/img/hero-club-bg.mp4" tagline="Le club s’anime dès la nuit tombée." />
 
       <DrinksMenuSection index={2} />
 

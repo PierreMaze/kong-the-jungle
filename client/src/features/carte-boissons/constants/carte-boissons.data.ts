@@ -1,12 +1,21 @@
 import type { MenuCategoryData } from '@/constants/menuCategory.types'
+import { IS_BEFORE_BORDELAIS } from '@/constants/siteBrand'
 
 export const CLUB_DRINK_CATEGORIES: MenuCategoryData[] = [
   {
     id: 'cocktails',
     title: 'Cocktails signature',
     dishes: [
-      { name: 'Kong Fizz', description: 'Gin, fleur d’hibiscus, citron vert, tonic', price: '15€' },
-      { name: 'Jungle Sour', description: 'Whisky, passion, blanc d’œuf, angostura', price: '15€' },
+      {
+        name: IS_BEFORE_BORDELAIS ? 'Fizz hibiscus' : 'Kong Fizz',
+        description: 'Gin, fleur d’hibiscus, citron vert, tonic',
+        price: '15€',
+      },
+      {
+        name: IS_BEFORE_BORDELAIS ? 'Whisky Sour passion' : 'Jungle Sour',
+        description: 'Whisky, passion, blanc d’œuf, angostura',
+        price: '15€',
+      },
       { name: 'Néon Mule', description: 'Vodka, gingembre, citron vert, ginger beer', price: '14€' },
     ],
   },

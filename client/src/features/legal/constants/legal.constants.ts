@@ -1,4 +1,4 @@
-import { SITE_BRAND } from '@/constants/siteBrand'
+import { IS_BEFORE_BORDELAIS, SITE_BRAND } from '@/constants/siteBrand'
 
 /** Raison sociale de l'établissement — placeholder en attendant l'immatriculation définitive. */
 export const COMPANY_NAME_PLACEHOLDER = `${SITE_BRAND.name} (dénomination sociale à confirmer)`
@@ -19,7 +19,8 @@ export const COMPANY_RCS_PLACEHOLDER = 'à définir'
 export const PUBLICATION_DIRECTOR_PLACEHOLDER = 'à définir'
 
 /** Adresse email de contact pour les questions RGPD / vie privée — placeholder en attendant une adresse dédiée. */
-export const PRIVACY_CONTACT_EMAIL_PLACEHOLDER = 'contact@kongxthejungle.fr'
+export const PRIVACY_CONTACT_EMAIL_PLACEHOLDER =
+  import.meta.env.VITE_PRIVACY_CONTACT_EMAIL || (IS_BEFORE_BORDELAIS ? 'à définir' : 'contact@kongxthejungle.fr')
 
 export interface HostInfo {
   name: string

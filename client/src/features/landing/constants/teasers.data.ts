@@ -1,5 +1,6 @@
 import { VIP_PHONE_NUMBER_PLACEHOLDER } from '@/features/carre-vip/constants/vip.constants'
 import type { Theme } from '@/features/theme/constants/theme.constants'
+import { IS_BEFORE_BORDELAIS } from '@/constants/siteBrand'
 
 export interface TeaserContent {
   theme: Theme
@@ -16,7 +17,7 @@ export interface TeaserContent {
 export const RESTAURANT_TEASER: TeaserContent = {
   theme: 'restaurant',
   eyebrow: 'Avant minuit',
-  title: 'The Jungle — Restauration',
+  title: IS_BEFORE_BORDELAIS ? 'Restauration' : 'The Jungle — Restauration',
   description: 'Un verre et des tapas au comptoir, ou une vraie table sous le mur végétal.',
   imageSrc: '/img/bodega-salle-1.jpeg',
   pageHref: '/restauration',
@@ -28,8 +29,8 @@ export const RESTAURANT_TEASER: TeaserContent = {
 export const CLUB_TEASER: TeaserContent = {
   theme: 'club',
   eyebrow: 'Après minuit',
-  title: 'Kong — Le Club',
-  description: 'Néons, DJ, canapé suspendu sous les fleurs — la jungle se réveille la nuit.',
+  title: IS_BEFORE_BORDELAIS ? 'Le Club' : 'Kong — Le Club',
+  description: 'Néons, DJ, canapé suspendu sous les fleurs — le club prend vie la nuit.',
   imageSrc: '/img/canape-suspendu-1.jpeg',
   pageHref: '/club',
   pageLabel: 'Plus de détails',

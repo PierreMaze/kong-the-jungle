@@ -2,7 +2,7 @@ import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { FAQ_ITEMS } from '@/features/landing/constants/faq.data'
 import { PageMeta } from '../components/PageMeta'
-import { PAGE_SEO } from '../constants/seo.constants'
+import { PAGE_SEO, SITE_URL } from '../constants/seo.constants'
 import { buildFaqPageJsonLd, buildRestaurantJsonLd, toJsonLdGraph } from '../lib/structuredData'
 
 describe('PageMeta', () => {
@@ -14,10 +14,7 @@ describe('PageMeta', () => {
       'content',
       PAGE_SEO['/club'].description
     )
-    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
-      'href',
-      'https://kongxthejungle.fr/club'
-    )
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute('href', `${SITE_URL}/club`)
   })
 
   it('injecte un JSON-LD valide et échappe les chevrons', () => {

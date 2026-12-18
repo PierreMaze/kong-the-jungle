@@ -1,4 +1,5 @@
 import type { MenuCategoryData } from '@/constants/menuCategory.types'
+import { IS_BEFORE_BORDELAIS } from '@/constants/siteBrand'
 
 /**
  * Cartes placeholder — à remplacer par les vraies cartes transmises par le client.
@@ -23,7 +24,11 @@ export const BODEGA_MENU: MenuCategoryData[] = [
     dishes: [
       { name: 'Ibérique', description: 'Bellota 24 mois, pain grillé', price: '16€' },
       { name: 'Fromages affinés', description: 'Sélection du moment, confiture', price: '14€' },
-      { name: 'Mixte jungle', description: 'Charcuterie & fromages, à partager', price: '19€' },
+      {
+        name: IS_BEFORE_BORDELAIS ? 'Mixte' : 'Mixte jungle',
+        description: 'Charcuterie & fromages, à partager',
+        price: '19€',
+      },
     ],
   },
   {
@@ -32,7 +37,11 @@ export const BODEGA_MENU: MenuCategoryData[] = [
     dishes: [
       { name: 'Signature Bodega', description: 'Rhum ambré, passion, gingembre', price: '13€' },
       { name: 'Mezcal passion', description: 'Mezcal, fruit de la passion, citron vert', price: '12€' },
-      { name: 'Mocktail jungle', description: 'Fruits exotiques, sans alcool', price: '9€' },
+      {
+        name: IS_BEFORE_BORDELAIS ? 'Mocktail exotique' : 'Mocktail jungle',
+        description: 'Fruits exotiques, sans alcool',
+        price: '9€',
+      },
     ],
   },
 ]
@@ -43,7 +52,11 @@ export const RESTAURANT_MENU: MenuCategoryData[] = [
     title: 'Entrées',
     dishes: [
       { name: 'Tartare de bœuf', description: 'Coupé au couteau, condiments maison', price: '16€' },
-      { name: 'Burrata jungle', description: 'Burrata crémeuse, tomates confites, basilic', price: '14€' },
+      {
+        name: IS_BEFORE_BORDELAIS ? 'Burrata' : 'Burrata jungle',
+        description: 'Burrata crémeuse, tomates confites, basilic',
+        price: '14€',
+      },
       { name: 'Ceviche du jour', description: 'Poisson mariné, lait de tigre, patate douce', price: '15€' },
       { name: 'Gyozas maison', description: 'Poulet, sauce soja-gingembre', price: '12€' },
     ],
@@ -54,7 +67,11 @@ export const RESTAURANT_MENU: MenuCategoryData[] = [
     dishes: [
       { name: 'Bao bun bœuf braisé', description: 'Slaw croquant, sauce hoisin', price: '22€' },
       { name: 'Poke bowl saumon', description: 'Riz vinaigré, avocat, edamame, sésame', price: '21€' },
-      { name: 'Black burger Kong', description: 'Pain charbon, cheddar affiné, oignons confits', price: '19€' },
+      {
+        name: IS_BEFORE_BORDELAIS ? 'Black burger' : 'Black burger Kong',
+        description: 'Pain charbon, cheddar affiné, oignons confits',
+        price: '19€',
+      },
       { name: 'Curry vert légumes', description: 'Lait de coco, riz jasmin', price: '18€' },
     ],
   },

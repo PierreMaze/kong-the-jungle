@@ -20,7 +20,7 @@ import {
   useAccentVariantStore,
 } from '../store/accentVariantStore'
 
-// Le Club d'abord : l'ordre suit celui de la marque, Kong (le club) × The Jungle (la restauration).
+// Le club précède la restauration dans la navigation.
 const NAV_ITEMS = [
   { path: '/club', label: 'Le Club' },
   { path: '/restauration', label: 'La Restauration' },
@@ -146,16 +146,18 @@ export function SiteHeader() {
                 )
               })}
             </div>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Suivre ${SITE_BRAND.name} sur Instagram`}
-              title="Instagram"
-              className="flex h-11 w-11 shrink-0 items-center justify-center text-zinc-300 transition-colors hover:text-zinc-100"
-            >
-              <FiInstagram size={28} />
-            </a>
+            {INSTAGRAM_URL && (
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Suivre ${SITE_BRAND.name} sur Instagram`}
+                title="Instagram"
+                className="flex h-11 w-11 shrink-0 items-center justify-center text-zinc-300 transition-colors hover:text-zinc-100"
+              >
+                <FiInstagram size={28} />
+              </a>
+            )}
             <button
               onClick={() => setSheetOpen(true)}
               className="rounded-md px-6 py-3 text-xs font-bold tracking-[0.16em] text-black uppercase transition-opacity hover:opacity-90 sm:text-sm"
@@ -284,16 +286,18 @@ export function SiteHeader() {
                   Palette {ACCENT_VARIANT_LABEL[accentVariant]}
                 </button>
               )}
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Suivre ${SITE_BRAND.name} sur Instagram`}
-                className="mt-2 flex items-center justify-center gap-2 px-4 py-3 text-center text-sm font-medium tracking-wide text-zinc-300 transition-colors hover:text-zinc-100"
-              >
-                <FiInstagram size={20} />
-                Instagram
-              </a>
+              {INSTAGRAM_URL && (
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Suivre ${SITE_BRAND.name} sur Instagram`}
+                  className="mt-2 flex items-center justify-center gap-2 px-4 py-3 text-center text-sm font-medium tracking-wide text-zinc-300 transition-colors hover:text-zinc-100"
+                >
+                  <FiInstagram size={20} />
+                  Instagram
+                </a>
+              )}
               <button
                 onClick={() => {
                   setMobileOpen(false)
